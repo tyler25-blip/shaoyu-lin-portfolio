@@ -37,7 +37,7 @@ h1 span{white-space:nowrap}
 .card{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);background:#fff;border-radius:10px;font-size:16px;line-height:1.25;padding:17px 12px 11px;box-shadow:0 4px 18px rgba(30,50,90,.13);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .card::before{content:"Thought";position:absolute;left:10px;top:-11px;font-weight:700;font-size:11px;line-height:1;padding:6px 9px;border-radius:12px;background:#e3e6ea}
 .card.e{background:var(--blue);color:#fff}.card.e::before{content:"What happened";background:var(--blue);box-shadow:0 0 0 1.5px #fff}
-.card[data-tag]::before{content:attr(data-tag)}.card.a::before{content:"Another way";background:var(--amber)}.card.s::before{content:"Next step";background:var(--lime)}
+.card[data-tag]::before{content:attr(data-tag)}.card.a::before{content:"Another view";background:var(--amber)}.card.s::before{content:"Next step";background:var(--lime)}
 .card.wait{opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden}
 .card.now{box-shadow:0 0 0 2px var(--blue),0 12px 36px rgba(30,60,130,.22);padding:13px 13px 12px;z-index:3}.card.now::before{display:none}
 .card small{display:block;color:var(--soft);font-size:13px;margin-bottom:5px}

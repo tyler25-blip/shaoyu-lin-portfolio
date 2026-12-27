@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="description" content="Thought Map lays out the worry you keep replaying. An AI suggests, and nothing goes on the map until you say yes.">
+<meta name="description" content="Thought Map is a chat that grows into a map. Talk about the worry you keep replaying, and invite someone who sees it another way.">
 <title>Thought Map, by Shao-Yu Lin</title>
 <style>
 @font-face{font-family:F;src:url("../assets/fonts/Frutiger-Regular.ttf");font-weight:400}
@@ -92,10 +92,56 @@ th{font-weight:700;text-align:left}th,td{padding:11px 18px 11px 0;border-bottom:
 .film{margin-top:52px}.film figcaption{margin-left:auto;margin-right:auto}.film video{border-radius:12px;box-shadow:0 0 0 1px rgba(20,30,50,.09)}
 .promo{max-width:300px}.promo video{border-radius:14px}
 
+/* scores */
+.scores{position:relative;margin-top:8px}
+.scores .dot{position:absolute;left:0;top:0;border-radius:50%;background:var(--grey);color:#fff;font:700 12px/1 F,sans-serif;display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.3,.8,.25,1),width .7s cubic-bezier(.3,.8,.25,1),height .7s cubic-bezier(.3,.8,.25,1),opacity .4s;box-shadow:0 0 0 2px #fff}
+.scores .dot.main{background:var(--blue)}
+.scores .row{position:absolute;left:0;right:0;transition:opacity .4s}
+.scores .row b{font-weight:400;font-size:17px;line-height:1.2;position:absolute;left:0;top:0}.scores .row.main b,.scores .row.main em{font-weight:700}
+.scores .row u{position:absolute;left:0;height:1px;background:#cfd6df}
+.scores .row em{position:absolute;right:0;font-style:normal;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+.scores .axis{position:absolute;left:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between}
+.scores .avg{position:absolute;right:0;top:0;font-size:14px;color:var(--soft)}
+.tip{position:fixed;z-index:8;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:7px 11px;border-radius:7px;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .15s;white-space:nowrap}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:64px}
+.asks div{border-radius:16px;padding:20px 22px 24px;background:var(--wash);font-size:21px;line-height:1.42}
+.asks div+div{background:#e6eefc}.asks small{display:block;font-size:15px;color:var(--soft);margin-bottom:10px}
+.quote{font-size:clamp(23px,2vw,29px);line-height:1.34;letter-spacing:-.01em;margin-top:44px}
+.quote+p{margin-top:8px;font-size:15px;color:var(--soft)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0 7vw;align-items:center;margin-top:11vh}
+.slope{max-width:520px}.slope text{font:400 15px F,sans-serif;fill:var(--ink)}.slope .s{fill:var(--soft)}.slope .v{font-weight:700;font-size:19px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:34px}
+.counts div{font-size:17px;line-height:1.45}.counts span{display:flex;gap:7px;margin-bottom:14px}
+.counts i{width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--blue)}.counts i.f{background:var(--blue)}
+.counts{grid-template-columns:1fr}
+
+/* the chat you can try */
+.appfig{margin-top:52px;text-align:left}.appfig figcaption{margin-left:auto;margin-right:auto;text-align:center}
+.app{display:grid;grid-template-columns:72px minmax(270px,350px) minmax(0,1fr);height:min(80vh,680px);min-height:560px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(20,30,50,.09),0 24px 70px rgba(40,70,130,.13);background:#fff;font-size:16px;line-height:1.45}
+.app p{margin:0;max-width:none}.app button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}.app button:focus-visible{outline:3px solid #a9c3f5;outline-offset:2px}
+.rail{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:14px 0}.rail button{height:66px;display:grid;place-items:center;transition:background .3s,opacity .3s}.rail img{width:36px;height:36px;object-fit:contain}.rail button[aria-pressed=true]{background:linear-gradient(to left,rgba(47,103,216,.22),rgba(47,103,216,0))}.rail .inv{margin-top:auto}.rail button:disabled{opacity:.35;cursor:default}.rail .hop img{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{from{transform:scale(0)}}
+.talk{display:flex;flex-direction:column;min-height:0;padding:20px 18px 18px;border-right:1px solid var(--line)}.talk h3{margin:0 0 12px;font-size:19px}
+.log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;margin-right:-10px;padding:2px 10px 12px 2px;scrollbar-width:thin}
+.log>*{flex:none}.log>p{border:1px solid var(--line);border-radius:12px;padding:11px 14px}.log .you{align-self:flex-end;max-width:86%;background:#e6eefc;border-color:#e6eefc}.log .re{align-self:flex-end;border:0;background:#e6eefc;color:#2456bd;font-weight:700;font-size:14px;padding:5px 11px}
+.cd{background:linear-gradient(#fff 35%,#d3e7fd);border-radius:12px;padding:11px 13px 12px;box-shadow:0 3px 16px rgba(30,60,120,.14)}.cd i{display:table;font:700 12px/1 F,sans-serif;background:#e6e8eb;color:var(--ink);border-radius:20px;padding:5px 8px;margin-bottom:7px}.cd.v{background:linear-gradient(#fff 35%,#fde6c6)}.cd.v i{background:var(--amber)}
+.cd small{display:block;color:var(--soft);font-size:14px;margin-top:6px}.cd span{display:flex;gap:8px;margin-top:10px}.cd button,.who button{font-weight:700;border-radius:8px;padding:8px 15px;color:#2456bd;box-shadow:inset 0 0 0 1.5px #2f67d8;background:#fff}.app .yes{background:var(--blue);color:#fff}.app .yes:hover{background:#2456bd}
+.app .meet{display:flex;align-items:center;gap:12px;text-align:left;background:#e6eefc;border-radius:12px;padding:10px 14px;color:#2456bd}.meet:hover{background:#d9e5fb}.meet img{width:42px;height:42px;object-fit:contain}.meet b{display:block}
+.app .again{align-self:center;color:var(--blue);font-weight:700;padding:10px 16px}
+.dots{display:flex;gap:5px;align-self:flex-start}.dots b{width:7px;height:7px;border-radius:50%;background:#9aa6b6;animation:dot 1s infinite alternate}.dots b+b{animation-delay:.25s}.dots b+b+b{animation-delay:.5s}@keyframes dot{to{opacity:.25}}
+.box{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;border:1.5px solid #b9cbee;border-radius:16px;padding:12px 12px 12px 14px;min-height:62px}.box button{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(47,103,216,.2)}.box button:disabled{background:#d5dbe3;box-shadow:none;cursor:default}.box svg{width:22px}
+.who{flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start;border-radius:18px;padding:20px;box-shadow:0 4px 24px rgba(30,60,120,.14)}.who>b{font-size:32px;line-height:1.1;color:var(--blue)}.who img{flex:1;min-height:0;width:100%;object-fit:contain;margin:14px 0}.who p{color:#2456bd;font-weight:700}.who button{margin-top:12px}
+.land{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 85% 105%,#d6e7fc 0,transparent 75%),radial-gradient(50% 50% at 25% 105%,#eef8cf 0,transparent 75%),#fbfdff}.count{position:absolute;left:18px;top:16px;z-index:1;font-size:14px;color:var(--soft);background:#fff;border-radius:20px;padding:5px 13px;box-shadow:0 1px 8px rgba(30,60,120,.1)}
+.empty{position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:700;padding:0 20px;transition:opacity .4s}
+.w{position:absolute;left:0;top:0;transform-origin:0 0}.w svg{position:absolute;overflow:visible}.w path[id^=p-]{fill:none;stroke:#2f67d8;stroke-width:1.4;marker-end:url(#tip);opacity:0;transition:opacity .5s .35s}.w text{font:400 13px F,sans-serif;fill:#2456bd;opacity:0;transition:opacity .5s .35s}
+.w .cd{position:absolute;font-size:14.5px;line-height:1.32;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .45s,transform .6s cubic-bezier(.2,1.3,.4,1)}.w .cd.on{opacity:1;transform:none}.w .cd.e{background:var(--blue);color:#fff}.w .cd i{white-space:nowrap;font-size:11.5px}
+#voices+.left{margin-top:44px}
+[data-map~=mate] #p-mate,[data-map~=next] #p-next,[data-map~=next] #so,[data-map~=view] #p-view{opacity:1}
+
 /* appearing and disappearing */
 .js [data-l]{display:none}
 .js [data-l].in{display:revert}.js span[data-l].in{display:inline}
-.js .two[data-l].in,.js .pair[data-l].in,.js .voices[data-l].in,.js .facts[data-l].in{display:grid}
+.js .two[data-l].in,.js .pair[data-l].in,.js .voices[data-l].in,.js .facts[data-l].in,.js .asks[data-l].in,.js .counts[data-l].in,.js .key[data-l].in{display:grid}
 .new{animation:appear .55s ease-out}
 p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
 @keyframes appear{from{opacity:0}}
@@ -124,11 +170,12 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
  .ch.wide{margin-top:12vh}
  .voices{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}.voices div{font-size:16px}.voices small{font-size:13px}.top{padding:14px 22px;z-index:5}.key dt::before{width:12px}
  .dia .t{font-size:23px}.dia .s,.dia text{font-size:20px}
- .key{grid-template-columns:1fr 1fr}
+ .key{grid-template-columns:1fr 1fr}.asks,.counts{grid-template-columns:1fr}.slope text{font-size:21px}.slope .v{font-size:25px}
+ .appfig{margin-left:-22px;margin-right:-22px}.app{grid-template-columns:58px minmax(0,1fr);grid-template-rows:290px minmax(0,1fr);height:760px;border-radius:0}.land{grid-column:1/-1;grid-row:1;border-bottom:1px solid var(--line)}.talk{border-right:0;padding:16px 14px 14px}.rail img{width:32px}
  .strip{overflow-x:auto}
  .dial .step{display:none}.dial button{padding:0 14px}.hint{display:none}
 }
-@media(prefers-reduced-motion:reduce){.new,p.new,span.new,h3.new,.hint span::before,.hint span::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.new,p.new,span.new,h3.new,.hint span::before,.hint span::after,.dots b,.rail .hop img{animation:none}.w .cd,.scores .dot{transition:none}}
 </style>
 </head>
 <body data-level="0">
@@ -147,10 +194,10 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
    <div class="n e" style="left:497px;top:402px;width:126px"><i>What happened</i>Anna quit, I do her work too</div>
    <div class="n e" style="left:758px;top:398px;width:126px"><i>What happened</i>Boss: “we need to talk tomorrow”</div>
    <div class="n" style="left:790px;top:344px;width:62px"><i>Thought</i>I’m next</div>
-   <div class="n a" style="left:650px;top:263px;width:96px"><i>Another way</i>March: nobody got a heads-up</div>
-   <div class="n a" style="left:773px;top:263px;width:96px"><i>Another way</i>Only I know the billing system</div>
+   <div class="n a" style="left:650px;top:263px;width:96px"><i>Another view</i>March: nobody got a heads-up</div>
+   <div class="n a" style="left:773px;top:263px;width:96px"><i>Another view</i>Only I know the billing system</div>
    <div class="n ask" data-from="2.3" data-to="9" style="left:893px;top:246px;width:112px"><b>Shall we add this?</b>“We need to talk” isn’t a verdict<br><span>Not really</span><span>Yes</span></div>
-   <div class="n a" data-from="-1" data-to="2.3" style="left:893px;top:263px;width:108px"><i>Another way</i>“We need to talk” isn’t a verdict</div>
+   <div class="n a" data-from="-1" data-to="2.3" style="left:893px;top:263px;width:108px"><i>Another view</i>“We need to talk” isn’t a verdict</div>
    <div class="n e" style="left:1062px;top:406px;width:105px"><i>What happened</i>Replaying how he said it</div>
    <div class="n" style="left:1130px;top:291px;width:97px"><i>Felt</i>Chest tight all evening</div>
    <div class="n" style="left:1020px;top:296px;width:62px"><i>Thought</i>I’m next</div>
@@ -161,7 +208,7 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
  <div class="col" id="col">
   <header id="top">
    <h1>Thought Map</h1>
-   <p class="lead">For the worry you keep replaying. Talk it through with an AI and watch it turn into a map. Nothing goes on it until you say yes.</p>
+   <p class="lead">For the worry you keep replaying. Talk about it in a chat, and a map grows beside it.</p>
    <p class="by" data-l="1">Made with Nicole Lin in 2026.</p>
    <dl class="facts" data-l="2">
     <dt>When</dt><dd>October to December 2026</dd>
@@ -169,21 +216,34 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
    </dl>
   </header>
   <section class="ch" data-l="1">
-   <h2>See what happened. And what you added.</h2>
-   <p>Facts and thoughts get separate cards, so you can question one without the other.</p>
-   <p data-l="2">In this made-up story, “we need to talk tomorrow” is something that happened. “I’m next” is a thought. On the map they are two cards, and there is room between them for another way to see it.</p>
-   <p data-l="3">Underneath is the ABCDE method from cognitive behavioural therapy: an event, the belief about it, how that feels, another way to see it and what changes afterwards. Nobody sees those letters. The cards just say What happened, Thought, Felt, Another way and Next step.</p>
+   <h2>It starts as a chat.</h2>
+   <p>Talk to an AI the way you’d text a friend. When something matters, it offers you a card. Say yes, and the card joins the map.</p>
+   <p data-l="2">We borrowed the layout from chat apps like WhatsApp: people down the side, messages next to them. Everything happens in that chat. Talking, adding cards and asking for another opinion all work the same way, so there is nothing new to learn.</p>
    <p data-l="3">When to draw the map was harder than how. Too early, and there is no way out on it yet. Earlier versions waited for four signs: at least eight messages, a feeling with a name, one try at another view and one small step. By message twelve they offered the map anyway. In the final version it simply grows while you talk.</p>
   </section>
  </div>
 </div>
 
-<div class="band" data-l="2">
+<section class="ch wide big" data-l="1">
+ <h2>Nothing goes on the map until you say yes.</h2>
+ <p>Try it. Answer in the chat and watch the map.</p>
+ <figure class="appfig"><div class="app" id="app"><div class="rail" id="rail"></div><div class="talk" id="talk"></div><div class="land" id="land"><span class="count" id="count"></span><p class="empty" id="empty">What you share will grow into a map here</p></div></div>
+  <figcaption>A made-up story, shortened from a recorded conversation with the final version.</figcaption></figure>
+ <p class="left" data-l="3"><b>One rule never bends.</b> If someone mentions hurting themselves, the map stops and the characters go quiet. The AI asks whether they are safe and gives them a helpline. None of it ever becomes a card.</p>
+</section>
+
+<section class="ch wide" data-l="1">
+ <h2>See what happened. And what you added.</h2>
+ <p>Facts and thoughts get separate cards, so you can question one without the other.</p>
+ <p data-l="2">In this made-up story, “we need to talk tomorrow” is something that happened. “I’m next” is a thought. On the map they are two cards, and there is room between them for another way to see it.</p>
+ <p data-l="3">Underneath is the ABCDE method from cognitive behavioural therapy: an event, the belief about it, how that feels, another way to see it and what changes afterwards. Nobody sees those letters. The cards just say What happened, Thought, Felt, Another view and Next step.</p>
+</section>
+<div class="band" data-l="1">
  <div class="strip" id="strip"></div>
- <dl class="key">
+ <dl class="key" data-l="2">
   <div style="--c:var(--blue)"><dt>What happened</dt><dd>The ground everything stands on. It took place, so it doesn’t change.</dd></div>
   <div style="--c:#cfd4da"><dt>Thoughts and feelings</dt><dd>They come and go, like weather.</dd></div>
-  <div style="--c:var(--amber)"><dt>Another way</dt><dd>An amber light. Stop and look again.</dd></div>
+  <div style="--c:var(--amber)"><dt>Another view</dt><dd>An amber light. Stop and look again.</dd></div>
   <div style="--c:#c3e06a"><dt>Next step</dt><dd>A green light. Go.</dd></div>
  </dl>
 </div>
@@ -192,19 +252,59 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
 </section>
 
 <section class="ch wide big" data-l="1">
- <h2>Nothing goes on the map until you say yes.</h2>
- <p>The AI suggests a card. You decide if it belongs there.</p>
- <figure class="film"><video muted loop playsinline preload="none" poster="../assets/images/projects/thought-map/v4-walkthrough.jpg" src="../assets/images/projects/thought-map/v4-walkthrough.mp4" aria-label="Thought Map in use: each time the person says yes, a card joins the map"></video>
-  <figcaption data-l="2">A made-up story. Each yes puts one card on the map. The AI’s replies are recorded.</figcaption></figure>
- <p class="left" data-l="3"><b>One rule never bends.</b> If someone mentions hurting themselves, the map stops and the characters go quiet. The AI asks whether they are safe and gives them a helpline. None of it ever becomes a card.</p>
+ <h2>Need another view? Invite someone.</h2>
+ <p>It’s a chat, so another opinion is one more person in it. Each of them looks at a worry in their own way.</p>
+ <div class="voices" id="voices"></div>
+ <p class="left" data-l="2">Add someone and their face appears under the AI’s, with a chat of their own. Pick a card from the map and talk it over with them. What you work out together goes back on the map, marked with their name.</p>
+ <p class="left" data-l="2">The AI can suggest who might suit a thought, but you do the inviting. Up to four can be in your list, and you can swap them at any time.</p>
+ <p class="left" data-l="3">Earlier versions offered twelve thinkers. Before that it was a good friend, a philosopher, a schoolchild and a cat. The cat on “I’m next”: “You humans. He makes one noise on his way out and you forget dinner.” The final version has fewer, so each one can be good.</p>
 </section>
 
-<section class="ch wide big" data-l="1">
- <h2>Stuck? Ask someone who sees it differently.</h2>
- <p>Pick a card and talk it over with one of them.</p>
- <div class="voices" id="voices"></div>
- <p class="left" data-l="2">A map drawn from your own words only has your own voice in it. Another one can help you look again. Whatever they say is marked as theirs, and stays a draft until you keep it.</p>
- <p class="left" data-l="3">Earlier versions offered twelve thinkers. Before that it was a good friend, a philosopher, a schoolchild and a cat. The cat on “I’m next”: “You humans. He makes one noise on his way out and you forget dinner.” The final version has fewer, so each one can be good.</p>
+<section class="ch wide" data-l="1">
+ <div class="two">
+  <div>
+   <h2>Four people tried it on a worry of their own.</h2>
+   <p>Seeing their thoughts laid out was what they liked. What they missed was an AI that understood them, so that is the part we built again.</p>
+   <p data-l="2">They used an earlier version and talked us through it. “The map helps me see my thoughts” got 5.3 out of 7. “The AI understands me” got 3.4, and it decided what came next.</p>
+   <p data-l="3">Person A gave the map 7 and Person D gave it 3. The difference was order. When the events followed the person’s own logic, the map cleared things up. That’s why events now sit on a line, in the order they happened.</p>
+  </div>
+  <figure class="stick"><div class="scores" id="scores" role="img" aria-label="Average scores out of 7 for an earlier version: easy to use 5.5, the map helps me see my thoughts 5.3, I would use it again 5.0, I feel lighter afterwards 4.8, the AI understands me 3.4."></div>
+   <figcaption><span id="scoreCap"></span></figcaption></figure>
+ </div>
+ <h3 data-l="2">What we heard, and what it became</h3>
+ <div class="tbl" data-l="2"><table><thead><tr><th style="width:50%">People said</th><th>The final version</th></tr></thead><tbody>
+  <tr><td>“After it happened two or three times, my patience slowly ran down.” The questions were too abstract.</td><td>Every question has somewhere to start. If it isn’t clear, the AI offers an example or a choice.</td></tr>
+  <tr><td>It kept trying to fill in boxes.</td><td>Talking and sorting are split between two AIs.</td></tr>
+  <tr><td>“So you don’t have a view of your own?”</td><td>It may say what it thinks, but it doesn’t diagnose or judge.</td></tr>
+  <tr><td>The map came all at once, sometimes in the wrong order.</td><td>It grows one card at a time while you talk, and only when you say yes.</td></tr></tbody></table></div>
+
+ <div class="asks" data-l="2">
+  <div><small>An earlier version asked</small>“When you look at these words, what is it that weighs on you?”</div>
+  <div><small>Cognitive therapy would ask</small>“They left. Why does that mean you’re next? What did you see?”</div>
+ </div>
+ <p data-l="2">We showed the project to a psychologist who has studied chatbots. Their advice: before the feeling, ask how you got from the fact to the thought. The final version does.</p>
+
+ <div class="pair" data-l="2">
+  <div><h3 style="margin-top:0">It helped with letting go.</h3>
+   <p>One person made two maps. The first was about something to let go of, and it weighed less afterwards. The second was about a decision, and nothing moved.</p>
+   <p data-l="3">It’s one person, so this is a lead and not a finding. It fits what others said, though: talking helped when the facts were settled, and didn’t when the answer was still out in the world.</p></div>
+  <figure><svg class="slope" viewBox="0 0 520 250" role="img" aria-label="How heavy the worry felt, from 0 to 10. A decision stayed at 7. Something to let go of went from 5 to 3.">
+    <g stroke="#e3e7ec"><path d="M60 30H330M60 125H330M60 220H330"/></g>
+    <text class="s" x="44" y="35" text-anchor="end">10</text><text class="s" x="44" y="130" text-anchor="end">5</text><text class="s" x="44" y="225" text-anchor="end">0</text>
+    <path d="M90 87H300" stroke="#6f7a89" stroke-width="2.5" fill="none"/><path d="M90 125L300 163" stroke="#2f67d8" stroke-width="2.5" fill="none"/>
+    <g stroke="#fff" stroke-width="2"><circle cx="90" cy="87" r="7" fill="#6f7a89"/><circle cx="300" cy="87" r="7" fill="#6f7a89"/><circle cx="90" cy="125" r="7" fill="#2f67d8"/><circle cx="300" cy="163" r="7" fill="#2f67d8"/></g>
+    <text class="v" x="345" y="93">7</text><text x="368" y="92">A decision</text><text class="v" x="345" y="169">3</text><text x="368" y="168">Letting go</text>
+    <text class="s" x="90" y="246" text-anchor="middle">Before</text><text class="s" x="300" y="246" text-anchor="middle">After</text></svg>
+   <figcaption>How heavy the worry felt, from 0 to 10, in the person’s own estimate.</figcaption></figure>
+ </div>
+
+ <h3 data-l="3">Every score</h3>
+ <div class="tbl" data-l="3"><table><thead><tr><th>1 is disagree, 7 is agree</th><th class="k">A</th><th class="k">B</th><th class="k">C</th><th class="k">D</th><th class="k">Average</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p data-l="3" style="font-size:16px;color:var(--soft)">Two of Person C’s answers weren’t caught on the recording, and two others were hard to hear. Person B said “3 to 3.5”. Four people is a small group, and all of them work or study close to design and tech, so please read the scores as a direction. They are about the earlier version.</p>
+
+ <h3 data-l="3">The round before that</h3>
+ <p data-l="3">Before the interviews, four people had tried an earlier version in five sessions.</p>
+ <div class="counts" data-l="3" id="counts"></div>
 </section>
 
 <section class="ch wide" data-l="1">
@@ -212,7 +312,7 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
   <div>
    <h2>One AI talks with you. Another one listens.</h2>
    <p>The second drafts the cards, so the first can simply have a conversation.</p>
-   <p data-l="2">A conversation and a form don’t go together. So we split them.</p>
+   <p data-l="2">In earlier versions one AI did both, and people noticed. A conversation and a form don’t go together. So we split them.</p>
    <p data-l="2">The one that talks has no checklist. The one that listens may only pass it a plain sentence, such as “we still don’t know when the boss said that.” Whether to ask is up to the one that talks.</p>
   </div>
   <figure class="stick"><svg class="dia" viewBox="0 0 480 556" role="img" aria-label="You talk with one AI. A second AI hears everything, passes it one plain sentence and drafts cards. A card reaches your map only when you say yes.">
@@ -247,6 +347,7 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
 <div class="end" data-l="1"></div>
 </main>
 
+<div class="tip" id="tipbox"></div>
 <div class="hint" id="hint"><span></span>Pinch to read deeper</div>
 <div class="dial" role="group" aria-label="How long do you have?">
  <button class="step" data-step="-1" aria-label="Read less">−</button>
@@ -255,6 +356,7 @@ p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
  <button class="step" data-step="1" aria-label="Read more">+</button>
 </div>
 
+<script src="../assets/js/thought-map-chat.js"></script>
 <script>
 const $=i=>document.getElementById(i), $$=(s,r=document)=>[...r.querySelectorAll(s)], root=document.documentElement, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 root.classList.add('js');
@@ -263,6 +365,29 @@ const MAX=3, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, 
 /* ---------- content that is easier to build than to write ---------- */
 const strip=$('strip'), line=$('world').cloneNode(true); line.removeAttribute('id'); line.querySelector('.ask').remove(); $$('.n',line).forEach(n=>n.style.opacity=1); strip.append(line);
 $('voices').innerHTML=[['Seneca','Stoicism','svg'],['Adler','Adlerian psychology'],['Berg','Solution-focused therapy','svg'],['Winnicott','Object relations'],['James','Pragmatism','svg']].map(([n,s,x])=>`<div><img loading="lazy" src="../assets/images/projects/thought-map/voice-${n.toLowerCase()}.${x||'webp'}" alt="">${n}<small>${s}</small></div>`).join('');
+
+$('counts').innerHTML=[[8,9,'side comments were kept. All five sessions used them.'],[3,5,'worries were about something that hadn’t happened yet.'],[0,5,'maps closed into a loop, although the design expected one.']].map(([a,b,t])=>`<div><span aria-hidden="true">${'<i class="f"></i>'.repeat(a)+'<i></i>'.repeat(b-a)}</span><b>${a} of ${b}</b> ${t}</div>`).join('');
+
+/* ---------- scores ---------- */
+const SCORES=[{q:'Easy to use',v:[5,6,5,6],a:'5.5'},{q:'The map helps me see my thoughts',v:[7,6,null,3],a:'5.3'},{q:'I’d use it again',v:[5,4,5,6],a:'5.0'},{q:'I feel lighter afterwards',v:[5,4,5,5],a:'4.8'},{q:'The AI understands me',v:[4,3.25,null,3],a:'3.4',main:true}], WHO='ABCD';
+const say=v=>v===3.25?'3 to 3.5':v;
+$('rows').innerHTML=SCORES.map(r=>`<tr><td>${r.q}</td>${r.v.map(v=>`<td class="k">${v===null?'none':say(v)}</td>`).join('')}<td class="k"><b>${r.a}</b></td></tr>`).join('');
+const box=$('scores'); box.innerHTML='<div class="avg">Average</div>'+SCORES.map(r=>`<div class="row${r.main?' main':''}"><b>${r.q}</b><u></u><em>${r.a}</em></div>`).join('')+'<div class="axis"><span>1 disagree</span><span>7 agree</span></div>';
+const dots=SCORES.flatMap((r,i)=>r.v.map((v,p)=>{const d=document.createElement('div');d.className='dot'+(r.main?' main':'');Object.assign(d,{_r:i,_p:p,_v:v});box.append(d);return d}));
+function scores(lv){ // one set of dots, three ways to look at it
+  const W=box.clientWidth, full=lv>=3, size=full?26:17, step=size+2, rowH=full?116:100, top=30, trackY=full?82:70, tw=W-76, stack={};
+  box.style.height=(top+SCORES.length*rowH+26)+'px';
+  $$('.row',box).forEach((r,i)=>{r.style.top=top+i*rowH+'px';r.querySelector('u').style.cssText=`top:${trackY}px;width:${tw}px`;r.querySelector('em').style.top=trackY-12+'px'});
+  box.querySelector('.axis').style.cssText=`top:${top+SCORES.length*rowH-4}px;width:${tw}px`;
+  dots.forEach(d=>{d.textContent=full&&d._v!==null?WHO[d._p]:'';
+    if(d._v===null){d.style.cssText=`width:${size}px;height:${size}px;opacity:0;transform:translate(${tw*.5}px,${top+d._r*rowH+trackY-size/2}px)`;return}
+    const k=d._r+'_'+Math.round(d._v*2), n=stack[k]=(stack[k]||0)+1;
+    d.style.cssText=`width:${size}px;height:${size}px;opacity:1;transform:translate(${(d._v-1)/6*(tw-size)}px,${top+d._r*rowH+trackY-size/2-(n-1)*step}px)`});
+  $('scoreCap').textContent=(full?'Each letter is one person.':'Each dot is one person.')+' Scores are for an earlier version. Person C’s answer is missing in two rows.';
+}
+box.addEventListener('pointermove',e=>{const d=e.target.closest('.dot'),t=$('tipbox');if(!d||d.style.opacity==='0'){t.style.opacity=0;return}const r=d.getBoundingClientRect();t.style.left=r.left+r.width/2+'px';t.style.top=r.top+'px';t.textContent=`Person ${WHO[d._p]}: ${say(d._v)}`;t.style.opacity=1});
+box.addEventListener('pointerleave',()=>$('tipbox').style.opacity=0);
+addEventListener('scroll',()=>{$('tipbox').style.opacity=0},{passive:true});
 
 /* ---------- depth ---------- */
 const q=new URLSearchParams(location.search), pieces=$$('[data-l]'), images=$$('.flip');
@@ -302,7 +427,7 @@ function render(first){
     const hold=near.slice(0,30).filter(shown).map(b=>[b,b.getBoundingClientRect().top]);
     flips.forEach(e=>{const on=e.classList.toggle('in');e.classList.toggle('new',on&&!first&&!still)});
     if(turn){level=lv;document.body.dataset.level=lv}
-    band();
+    band(); scores(lv);
     // the line being read stays where it is; everything else makes room
     const kept=hold.find(([b])=>shown(b));
     if(!first&&kept&&!$('top').contains(kept[0])){const dy=kept[0].getBoundingClientRect().top-kept[1];if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'})}
@@ -354,8 +479,6 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key
 let width=0; const settle=()=>{if(innerWidth===width&&small())return;width=innerWidth;render(true)};
 addEventListener('resize',settle);
 
-const film=$('case').querySelector('.film video');
-new IntersectionObserver(([e])=>{if(still)return;e.isIntersecting?film.play().catch(()=>{}):film.pause()},{threshold:.35}).observe(film);
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i._again){i._again=1;setTimeout(()=>i.src=i.src,500)}},true);
 addEventListener('load',async()=>{for(const i of document.images){const p=new Image();p.src=i.src;await p.decode().catch(()=>{})}});
 order(); document.fonts.ready.then(settle); settle();
