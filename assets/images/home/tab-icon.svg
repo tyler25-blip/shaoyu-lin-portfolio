@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>.a{fill:#cdd0d5}.b{fill:#868b93}.c{fill:#15181d}@media(prefers-color-scheme:dark){.a{fill:#6d727b}.b{fill:#aeb3b9}.c{fill:#fff}}</style>
+<clipPath id="r"><rect width="32" height="32" rx="8"/></clipPath>
+<g clip-path="url(#r)"><path class="a" d="M19 0H32V32H0V19H19z"/><path class="b" d="M10 0H22V14a8 8 0 0 1-8 8H0V10H10z"/><path class="c" d="M0 0H12V7a5 5 0 0 1-5 5H0z"/></g>
+</svg>
