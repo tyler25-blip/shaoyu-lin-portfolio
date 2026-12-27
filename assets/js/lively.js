@@ -37,5 +37,5 @@
     play(420, t => { push = Math.sin(Math.PI * t); air = lerp(from, to, smooth(t)); }, () => { if (done === STROKES) play(650, t => frame = smooth(t)); });
   });
   reset('leaf');
-  window.CASE = { home: '../index.html#lively', top: .36, camera: photoCamera($('photo'), [[.53, .5, .82], [.47, .58, .5], [.41, .6, .34], [.435, .56, .19]], [[.5, .5, 1], [.44, .58, .58], [.42, .6, .42], [.435, .56, .24]]) };
+  window.CASE = { home: '../index.html#lively', top: .36, camera: photoCamera($('photo'), [[.53, .5, .82], [.47, .58, .5], [.41, .6, .34], [.41, .6, .34]], [[.5, .5, 1], [.44, .58, .58], [.42, .6, .42], [.42, .6, .42]]) };
 }
