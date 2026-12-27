@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<!-- data-l="1..3" is the depth at which a piece appears: 0 = 5 seconds, 1 = 1 minute, 2 = 5 minutes, 3 = everything. ?depth=0..3 opens the page there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="Thought Map lays out the worry you keep replaying. An AI suggests, and nothing goes on the map until you say yes.">
+<title>Thought Map, by Shao-Yu Lin</title>
+<style>
+@font-face{font-family:F;src:url("../assets/fonts/Frutiger-Regular.ttf");font-weight:400}
+@font-face{font-family:F;src:url("../assets/fonts/Frutiger-Bold.ttf");font-weight:700}
+:root{--ink:#15181d;--soft:#4b525d;--line:#dde2e8;--wash:#f3f6fa;--blue:#2f67d8;--grey:#6f7a89;--amber:#f3bf6b;--lime:#dcef9f;--pad:max(5vw,28px)}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;color:var(--ink);font:400 19px/1.6 F,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.case{position:relative;min-height:100vh;touch-action:pan-y;overflow-x:clip}
+figure{margin:0}figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:14px;max-width:40em}
+a{color:var(--blue);text-underline-offset:.18em}
+img,video{display:block;width:100%}
+
+@view-transition{navigation:auto}
+.top{position:absolute;z-index:4;left:0;right:0;top:0;padding:20px var(--pad);font-size:16px}
+.top a{color:inherit;text-decoration:none}.top a:hover{color:var(--blue)}
+
+/* the map behind the opening */
+.stage{position:relative;min-height:100vh}
+.back{position:absolute;inset:0}
+.canvas{view-transition-name:thought-map;position:sticky;top:0;height:100vh;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);overflow:hidden;background:radial-gradient(60% 50% at 78% 108%,#d9e9fb 0,transparent 70%),radial-gradient(45% 45% at 34% 108%,#eaf6cf 0,transparent 70%),#fff}
+.world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.n{position:absolute;border-radius:7px;font-size:11px;line-height:1.28;padding:12px 8px 7px;background:#fff;box-shadow:0 2px 10px rgba(30,50,90,.13);transition:opacity .45s}
+.n i{position:absolute;left:7px;top:-9px;font:700 7px/1 F,"Helvetica Neue",Arial,sans-serif;padding:5px 7px;border-radius:9px;background:#e6e8eb;white-space:nowrap;transition:opacity .45s,color .3s,width .3s,height .3s,top .3s}
+.n.e{background:var(--blue);color:#fff}.n.e i{background:var(--blue);box-shadow:0 0 0 1px #fff}
+.n.a i{background:var(--amber)}.n.s i{background:var(--lime)}
+.n.ask{box-shadow:0 0 0 1.2px var(--blue),0 6px 22px rgba(30,50,90,.18);padding:9px 9px 8px;font-size:9.5px}
+.n.ask b{display:block;margin-bottom:6px;font-weight:400;color:var(--soft);font-size:7.5px}
+.n.ask span{display:inline-block;margin-top:7px;margin-right:4px;font-size:7.5px;padding:3px 9px;border-radius:9px;box-shadow:inset 0 0 0 .8px var(--blue);color:var(--blue)}
+.n.ask span+span{background:var(--blue);color:#fff}
+.world svg{position:absolute;left:0;top:0;overflow:visible}
+.world path{fill:none;stroke:#59606b;stroke-width:.9}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,0) 53%)}
+.far .n i{color:transparent;width:20px;padding:0;height:7px;top:-4px;overflow:hidden}
+.far .n{padding-top:9px}
+
+/* type */
+h1{font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px}
+.lead{font-size:clamp(21px,1.75vw,26px);line-height:1.42;margin:0}
+h2{font-size:clamp(31px,3.5vw,54px);line-height:1.08;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;margin:52px 0 0}
+p{margin:18px 0 0;max-width:33em}
+h2+p{font-size:clamp(20px,1.5vw,22px);line-height:1.5}
+.by{font-size:16px;color:var(--soft);margin:16px 0 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:7px 22px;margin:30px 0 0;font-size:16px;line-height:1.5}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+
+/* sections */
+.col{position:relative;width:min(43vw,620px);margin-left:var(--pad)}
+.stage .ch{padding:9vh 0 24vh}
+.ch.wide{padding:0 var(--pad);margin-top:17vh}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0 7vw;align-items:start}
+.stick{position:sticky;top:9vh}
+.end{height:22vh}
+.big{text-align:center}.big h2{font-size:clamp(36px,5.2vw,82px);line-height:1.02;letter-spacing:-.035em;max-width:14em;margin:0 auto}.big>p{margin-left:auto;margin-right:auto}.big h2+p{font-size:clamp(20px,1.7vw,25px);margin-top:22px}
+.big>.left{text-align:left;max-width:33em}
+.cta{display:inline-block;margin-top:30px;background:var(--blue);color:#fff;text-decoration:none;border-radius:99px;padding:15px 28px;font-size:18px}.cta:hover{background:#2456bd}.cta:focus-visible{outline:3px solid #a9c3f5;outline-offset:3px}
+
+/* the whole line of events */
+.band{margin-top:9vh;padding:0 0 46px;background:linear-gradient(180deg,#fff,#eef5fd)}
+.strip{position:relative;overflow:hidden}
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0 var(--pad);margin:0}
+.key div{font-size:16px;line-height:1.5}.key dt{font-weight:700;display:flex;gap:9px;align-items:center}.key dd{margin:4px 0 0;color:var(--soft)}
+.key dt::before{content:"";width:22px;height:9px;border-radius:5px;background:var(--c)}
+
+.voices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 2vw;margin:44px auto 0;max-width:1180px}
+.voices div{font-size:18px;font-weight:700}.voices small{display:block;font-weight:400;font-size:15px;color:var(--soft)}.voices img{aspect-ratio:35/40;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;margin-bottom:12px}
+
+.quote{font-size:clamp(23px,2vw,29px);line-height:1.34;letter-spacing:-.01em;margin-top:44px}
+.quote+p{margin-top:8px;font-size:15px;color:var(--soft)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:0 7vw;align-items:center;margin-top:11vh}
+
+
+/* tables and counts */
+.tbl{margin-top:34px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+th{font-weight:700;text-align:left}th,td{padding:11px 18px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}td.k,th.k{text-align:right;width:4.4em}
+/* the two AIs */
+.dia{max-width:560px;margin-left:auto;margin-right:auto;display:block;width:100%;overflow:visible}
+.dia text{font:400 16px F,sans-serif;fill:var(--ink)}.dia .t{font-weight:700;font-size:19px}.dia .s{fill:var(--soft);font-size:15px}
+.dia .l{fill:none;stroke:#59606b;stroke-width:1.5}.dia .bx{fill:#fff;stroke:#c9d2dd;stroke-width:1.2}
+.dia .t1{transform:translateY(17px);transition:transform .5s}[data-level="2"] .dia .t1,[data-level="3"] .dia .t1{transform:none}
+.dia .l2{opacity:0;transition:opacity .5s .15s}[data-level="2"] .dia .l2,[data-level="3"] .dia .l2{opacity:1}
+.film{margin-top:52px}.film figcaption{margin-left:auto;margin-right:auto}.film video{border-radius:12px;box-shadow:0 0 0 1px rgba(20,30,50,.09)}
+.promo{max-width:300px}.promo video{border-radius:14px}
+
+/* appearing and disappearing */
+.js [data-l]{display:none}
+.js [data-l].in{display:revert}.js span[data-l].in{display:inline}
+.js .two[data-l].in,.js .pair[data-l].in,.js .voices[data-l].in,.js .facts[data-l].in{display:grid}
+.new{animation:appear .55s ease-out}
+p.new,span.new,h3.new{animation:arrive 1.5s ease-out}
+@keyframes appear{from{opacity:0}}
+@keyframes arrive{0%{opacity:0;color:var(--blue)}22%{opacity:1;color:var(--blue)}55%{color:var(--blue)}}
+
+/* depth control */
+.dial{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 0 0 1px rgba(20,30,50,.08),0 8px 30px rgba(30,50,90,.18);border-radius:99px;padding:5px;font-size:15px;z-index:5}
+.dial button{font:inherit;color:inherit;background:none;border:0;border-radius:99px;cursor:pointer;height:40px;padding:0 17px;position:relative;z-index:1;white-space:nowrap;transition:color .2s}
+.dial button:hover{color:var(--blue)}.dial button[aria-pressed=true]{color:#fff}
+.dial button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.dial .stops{display:flex;position:relative}
+.dial .knob{position:absolute;top:0;left:0;height:40px;border-radius:99px;background:var(--blue)}
+.hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);font-size:16px;color:var(--soft);display:flex;gap:10px;align-items:center;transition:opacity .4s;z-index:4;white-space:nowrap}
+.deep .hint,.hint.off{opacity:0;pointer-events:none}
+.hint span{position:relative;width:34px;height:16px}
+.hint span::before,.hint span::after{content:"";position:absolute;top:3px;width:10px;height:10px;border-radius:50%;background:var(--blue);animation:spread 1.9s ease-in-out infinite alternate}
+.hint span::before{right:50%}.hint span::after{left:50%;animation-name:spread2}
+@keyframes spread{from{transform:none}to{transform:translateX(-8px)}}
+@keyframes spread2{from{transform:none}to{transform:translateX(8px)}}
+
+@media(max-width:820px){
+ body{font-size:18px}
+ .back{display:contents}.canvas{-webkit-mask:none;mask:none;height:42vh;z-index:2;border-bottom:1px solid var(--line)}.fade{display:none}
+ .col{width:auto;margin:0 22px}.stage .ch{padding:7vh 0 6vh}
+ .two,.pair{grid-template-columns:minmax(0,1fr)}.stick{position:static;margin-top:38px}.pair figure{margin-top:26px}
+ .ch.wide{margin-top:12vh}
+ .voices{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}.voices div{font-size:16px}.voices small{font-size:13px}.top{padding:14px 22px;z-index:5}.key dt::before{width:12px}
+ .dia .t{font-size:23px}.dia .s,.dia text{font-size:20px}
+ .key{grid-template-columns:1fr 1fr}
+ .strip{overflow-x:auto}
+ .dial .step{display:none}.dial button{padding:0 14px}.hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.new,p.new,span.new,h3.new,.hint span::before,.hint span::after{animation:none}}
+</style>
+</head>
+<body data-level="0">
+<main class="case" id="case">
+<div class="top"><a href="../index.html#thought-map">← Shao-Yu Lin</a></div>
+
+<div class="stage" id="stage">
+ <div class="back"><div class="canvas" id="canvas" role="img" aria-label="A Thought Map about a made-up worry: the boss says we need to talk tomorrow, the thought is I’m next, and three cards show another way to see it.">
+  <div class="world" id="world" aria-hidden="true">
+   <svg width="1" height="1"><path d="M164 426H191M317 426H344M470 426H497M623 426H758M884 426H1062M254 402V378M407 402V378M821 398V378M806 337C806 326 698 332 698 311M821 337V319M836 337C836 326 944 332 944 319M1114 446V478M1070 296C1090 278 1120 278 1140 291M1186 349C1186 380 1172 396 1164 406"/></svg>
+   <div class="n e" style="left:53px;top:406px;width:111px"><i>What happened</i>Four laid off in March</div>
+   <div class="n e" style="left:191px;top:402px;width:126px"><i>What happened</i>Told him: baby in October</div>
+   <div class="n" style="left:205px;top:330px;width:98px"><i>Thought</i>A baby costs them more</div>
+   <div class="n e" style="left:344px;top:402px;width:126px"><i>What happened</i>He keeps asking what I’m on</div>
+   <div class="n" style="left:362px;top:330px;width:90px"><i>Thought</i>He’s building a case</div>
+   <div class="n e" style="left:497px;top:402px;width:126px"><i>What happened</i>Anna quit, I do her work too</div>
+   <div class="n e" style="left:758px;top:398px;width:126px"><i>What happened</i>Boss: “we need to talk tomorrow”</div>
+   <div class="n" style="left:790px;top:344px;width:62px"><i>Thought</i>I’m next</div>
+   <div class="n a" style="left:650px;top:263px;width:96px"><i>Another way</i>March: nobody got a heads-up</div>
+   <div class="n a" style="left:773px;top:263px;width:96px"><i>Another way</i>Only I know the billing system</div>
+   <div class="n ask" data-from="2.3" data-to="9" style="left:893px;top:246px;width:112px"><b>Shall we add this?</b>“We need to talk” isn’t a verdict<br><span>Not really</span><span>Yes</span></div>
+   <div class="n a" data-from="-1" data-to="2.3" style="left:893px;top:263px;width:108px"><i>Another way</i>“We need to talk” isn’t a verdict</div>
+   <div class="n e" style="left:1062px;top:406px;width:105px"><i>What happened</i>Replaying how he said it</div>
+   <div class="n" style="left:1130px;top:291px;width:97px"><i>Felt</i>Chest tight all evening</div>
+   <div class="n" style="left:1020px;top:296px;width:62px"><i>Thought</i>I’m next</div>
+   <div class="n s" style="left:1070px;top:478px;width:92px"><i>Next step</i>Ask him first what it’s about</div>
+  </div>
+  <div class="fade" id="fade"></div>
+ </div></div>
+ <div class="col" id="col">
+  <header id="top">
+   <h1>Thought Map</h1>
+   <p class="lead">For the worry you keep replaying. Talk it through with an AI and watch it turn into a map. Nothing goes on it until you say yes.</p>
+   <p class="by" data-l="1">Made with Nicole Lin in 2026.</p>
+   <dl class="facts" data-l="2">
+    <dt>When</dt><dd>October to December 2026</dd>
+    <dt>Research</dt><dd>Four interviews, five earlier sessions and one psychologist</dd>
+   </dl>
+  </header>
+  <section class="ch" data-l="1">
+   <h2>See what happened. And what you added.</h2>
+   <p>Facts and thoughts get separate cards, so you can question one without the other.</p>
+   <p data-l="2">In this made-up story, “we need to talk tomorrow” is something that happened. “I’m next” is a thought. On the map they are two cards, and there is room between them for another way to see it.</p>
+   <p data-l="3">Underneath is the ABCDE method from cognitive behavioural therapy: an event, the belief about it, how that feels, another way to see it and what changes afterwards. Nobody sees those letters. The cards just say What happened, Thought, Felt, Another way and Next step.</p>
+   <p data-l="3">When to draw the map was harder than how. Too early, and there is no way out on it yet. Earlier versions waited for four signs: at least eight messages, a feeling with a name, one try at another view and one small step. By message twelve they offered the map anyway. In the final version it simply grows while you talk.</p>
+  </section>
+ </div>
+</div>
+
+<div class="band" data-l="2">
+ <div class="strip" id="strip"></div>
+ <dl class="key">
+  <div style="--c:var(--blue)"><dt>What happened</dt><dd>The ground everything stands on. It took place, so it doesn’t change.</dd></div>
+  <div style="--c:#cfd4da"><dt>Thoughts and feelings</dt><dd>They come and go, like weather.</dd></div>
+  <div style="--c:var(--amber)"><dt>Another way</dt><dd>An amber light. Stop and look again.</dd></div>
+  <div style="--c:#c3e06a"><dt>Next step</dt><dd>A green light. Go.</dd></div>
+ </dl>
+</div>
+<section class="ch wide" data-l="2" style="margin-top:7vh">
+ <p style="max-width:44em;margin-top:0">Only events sit on the line, in the order they happened. The boss’s comment is the first thing this person tells us, yet it lands fifth, after a layoff, a baby on the way and a colleague who quit. Now the facts can be checked one by one. None of the six says you’re fired.</p>
+</section>
+
+<section class="ch wide big" data-l="1">
+ <h2>Nothing goes on the map until you say yes.</h2>
+ <p>The AI suggests a card. You decide if it belongs there.</p>
+ <figure class="film"><video muted loop playsinline preload="none" poster="../assets/images/projects/thought-map/v4-walkthrough.jpg" src="../assets/images/projects/thought-map/v4-walkthrough.mp4" aria-label="Thought Map in use: each time the person says yes, a card joins the map"></video>
+  <figcaption data-l="2">A made-up story. Each yes puts one card on the map. The AI’s replies are recorded.</figcaption></figure>
+ <p class="left" data-l="3"><b>One rule never bends.</b> If someone mentions hurting themselves, the map stops and the characters go quiet. The AI asks whether they are safe and gives them a helpline. None of it ever becomes a card.</p>
+</section>
+
+<section class="ch wide big" data-l="1">
+ <h2>Stuck? Ask someone who sees it differently.</h2>
+ <p>Pick a card and talk it over with one of them.</p>
+ <div class="voices" id="voices"></div>
+ <p class="left" data-l="2">A map drawn from your own words only has your own voice in it. Another one can help you look again. Whatever they say is marked as theirs, and stays a draft until you keep it.</p>
+ <p class="left" data-l="3">Earlier versions offered twelve thinkers. Before that it was a good friend, a philosopher, a schoolchild and a cat. The cat on “I’m next”: “You humans. He makes one noise on his way out and you forget dinner.” The final version has fewer, so each one can be good.</p>
+</section>
+
+<section class="ch wide" data-l="1">
+ <div class="two">
+  <div>
+   <h2>One AI talks with you. Another one listens.</h2>
+   <p>The second drafts the cards, so the first can simply have a conversation.</p>
+   <p data-l="2">A conversation and a form don’t go together. So we split them.</p>
+   <p data-l="2">The one that talks has no checklist. The one that listens may only pass it a plain sentence, such as “we still don’t know when the boss said that.” Whether to ask is up to the one that talks.</p>
+  </div>
+  <figure class="stick"><svg class="dia" viewBox="0 0 480 556" role="img" aria-label="You talk with one AI. A second AI hears everything, passes it one plain sentence and drafts cards. A card reaches your map only when you say yes.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#59606b" stroke-width="1.5"/></marker></defs>
+    <path class="l" d="M152 60H264" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <path class="l" d="M330 122V214" marker-end="url(#ar)"/><path class="l l2" d="M372 216V126" marker-end="url(#ar)"/>
+    <path class="l" d="M375 340V432" marker-end="url(#ar)"/><path class="l" d="M75 102V386H306" stroke-dasharray="1 0"/>
+    <rect x="1" y="18" width="148" height="84" rx="42" fill="#15181d"/><text class="t" x="75" y="66" text-anchor="middle" style="fill:#fff">You</text>
+    <rect class="bx" x="268" y="1" width="211" height="120" rx="14"/><text class="t t1" x="288" y="50">Talks with you</text><text class="s l2" x="288" y="78">Has no checklist</text>
+    <rect class="bx" x="268" y="219" width="211" height="120" rx="14"/><text class="t t1" x="288" y="268">Listens</text><text class="s l2" x="288" y="296">Drafts the cards</text>
+    <text class="s l2" x="318" y="174" text-anchor="end">hears everything</text><text class="s l2" x="386" y="164">one plain</text><text class="s l2" x="386" y="183">sentence</text>
+    <rect x="306" y="365" width="138" height="42" rx="21" fill="#2f67d8"/><text x="375" y="392" text-anchor="middle" style="fill:#fff;font-weight:700">You say yes</text>
+    <rect class="bx" x="1" y="435" width="478" height="120" rx="14"/><text class="t" x="24" y="502">Your map</text>
+    <g><path class="l" d="M196 505H214M274 505H292M352 505H370M244 488V478"/><rect x="136" y="490" width="60" height="30" rx="5" fill="#2f67d8"/><rect x="214" y="490" width="60" height="30" rx="5" fill="#2f67d8"/><rect x="292" y="490" width="60" height="30" rx="5" fill="#2f67d8"/><rect x="218" y="450" width="52" height="28" rx="5" fill="#fff" stroke="#b9c3cf"/><rect x="371" y="491" width="58" height="28" rx="5" fill="#eaf0fc" stroke="#2f67d8" stroke-dasharray="4 3"/></g></svg></figure>
+ </div>
+</section>
+
+<section class="ch wide" data-l="3">
+ <div class="pair" style="margin-top:0">
+  <div><h3 style="margin-top:0">How we worked</h3>
+   <p>The interviews took about 20 to 30 minutes, in Chinese, with the person sharing their screen. We sorted what we heard into themes and built the final version from there.</p>
+   <p>Thought Map is a tool for reflection. It doesn’t replace therapy.</p></div>
+  <figure class="promo"><video controls muted playsinline preload="none" poster="../assets/images/projects/thought-map/film.jpg" src="../assets/images/projects/thought-map/film.mp4"></video><figcaption>The film we made for an earlier version, without sound. 81 seconds.</figcaption></figure>
+ </div>
+</section>
+
+<section class="ch wide big" data-l="1">
+ <h2>Lay one out yourself.</h2>
+ <p>The demo uses a made-up story, so there is nothing to type.</p>
+ <a class="cta" href="https://tyler25-blip.github.io/guided-writing/v4/demo">Open the demo</a>
+</section>
+<div class="end" data-l="1"></div>
+</main>
+
+<div class="hint" id="hint"><span></span>Pinch to read deeper</div>
+<div class="dial" role="group" aria-label="How long do you have?">
+ <button class="step" data-step="-1" aria-label="Read less">−</button>
+ <div class="stops" id="stops"><div class="knob" id="knob"></div>
+  <button data-d="0">5 sec</button><button data-d="1">1 min</button><button data-d="2">5 min</button><button data-d="3">Everything</button></div>
+ <button class="step" data-step="1" aria-label="Read more">+</button>
+</div>
+
+<script>
+const $=i=>document.getElementById(i), $$=(s,r=document)=>[...r.querySelectorAll(s)], root=document.documentElement, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+root.classList.add('js');
+const MAX=3, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, small=()=>innerWidth<=820;
+
+/* ---------- content that is easier to build than to write ---------- */
+const strip=$('strip'), line=$('world').cloneNode(true); line.removeAttribute('id'); line.querySelector('.ask').remove(); $$('.n',line).forEach(n=>n.style.opacity=1); strip.append(line);
+$('voices').innerHTML=[['Seneca','Stoicism','svg'],['Adler','Adlerian psychology'],['Berg','Solution-focused therapy','svg'],['Winnicott','Object relations'],['James','Pragmatism','svg']].map(([n,s,x])=>`<div><img loading="lazy" src="../assets/images/projects/thought-map/voice-${n.toLowerCase()}.${x||'webp'}" alt="">${n}<small>${s}</small></div>`).join('');
+
+/* ---------- depth ---------- */
+const q=new URLSearchParams(location.search), pieces=$$('[data-l]'), images=$$('.flip');
+const blocks=$$('#case :is(h1,h2,h3,p,figure,dl,.tbl,.voices,.asks,.counts,.band)').filter(b=>!b.parentElement.closest('figure,.band'));
+let raw=0, base=clamp(+q.get('depth')||0,0,MAX), level=-1, anim=0, idle=0, pinchFrom=null, near=blocks, pointer={x:innerWidth*.25,y:innerHeight*.5};
+function order(){ // what you are looking at unfolds first
+  const seen=b=>b.getClientRects().length>0, at=pieces.map(e=>{let n=e;while(n&&!seen(n))n=n.previousElementSibling||n.parentElement;const r=(n||e).getBoundingClientRect();return Math.abs((n===e||!n?r.top:r.bottom)-pointer.y)});
+  for(let l=1;l<=MAX;l++){const g=pieces.map((e,i)=>[e,at[i]]).filter(([e])=>+e.dataset.l===l).sort((a,b)=>a[1]-b[1]);g.forEach(([e],i)=>e._at=l-.78+.6*(i/Math.max(1,g.length)))}
+}
+
+const VIEW=[ // which part of the map fills which part of the screen (x0,y0,x1,y1), per depth
+ {map:[30,236,1250,560], at:[.02,.05,.98,.6]},
+ {map:[642,236,1240,560],at:[.53,.12,.985,.84]},
+ {map:[636,236,1006,466],at:[.54,.14,.985,.82]},
+ {map:[762,232,1014,466],at:[.535,.1,.985,.84]}], SMALL=[.02,.05,.98,.95];
+function camera(d){
+  const c=$('canvas').getBoundingClientRect(), k=clamp(d,0,MAX), i=Math.min(MAX-1,Math.floor(k)), t=k-i;
+  if(c.bottom<0)return;
+  const fit=v=>{const [a,b,e,f]=VIEW[v].map,[x0,y0,x1,y1]=small()?SMALL:VIEW[v].at, s=Math.min((x1-x0)*c.width/(e-a),(y1-y0)*c.height/(f-b));return {s,cx:(a+e)/2,cy:(b+f)/2,px:(x0+x1)/2*c.width,py:(y0+y1)/2*c.height}};
+  const A=fit(i),B=fit(i+1),s=Math.exp(lerp(Math.log(A.s),Math.log(B.s),t))*(1+(d-k)*.25), w=clamp(Math.abs(B.s-A.s)<.001?t:(s-A.s)/(B.s-A.s),0,1);
+  $('world').style.transform=`translate(${lerp(A.px,B.px,w)}px,${lerp(A.py,B.py,w)}px) scale(${s}) translate(${-lerp(A.cx,B.cx,t)}px,${-lerp(A.cy,B.cy,t)}px)`;
+  $('fade').style.opacity=clamp(d*1.6-.3,0,1);
+  $$('.n[data-from]',$('world')).forEach(n=>{n.style.opacity=d>=+n.dataset.from&&d<+n.dataset.to?1:0});
+  $('canvas').classList.toggle('far',d<.55);
+}
+const opening=d=>{$('col').style.paddingTop=small()?'34px':lerp(innerHeight*.62,innerHeight*.15,clamp(d,0,1))+'px'};
+function band(){const w=strip.clientWidth;if(!w)return;const s=Math.max(w,900)/1262;line.style.transform=`scale(${s}) translate(-9px,-232px)`;strip.style.height=(296*s)+'px'}
+const shown=e=>e.getClientRects().length>0;
+
+function render(first){
+  const flips=pieces.filter(e=>(base>=Math.min(e._at,+e.dataset.l-.05))!==e.classList.contains('in')), lv=clamp(Math.floor(base+.5),0,MAX), turn=lv!==level;
+  opening(base);
+  if(flips.length||turn||first){
+    const view=r=>r.bottom>-160&&r.top<innerHeight+160, was=new Map();
+    if(!first&&!still)[...blocks,...images].forEach(b=>{if(shown(b)){const r=b.getBoundingClientRect();if(view(r))was.set(b,r)}});
+    [...blocks,...images].forEach(b=>{if(b._fly){b._fly.cancel();b._fly=null}});
+    const hold=near.slice(0,30).filter(shown).map(b=>[b,b.getBoundingClientRect().top]);
+    flips.forEach(e=>{const on=e.classList.toggle('in');e.classList.toggle('new',on&&!first&&!still)});
+    if(turn){level=lv;document.body.dataset.level=lv}
+    band();
+    // the line being read stays where it is; everything else makes room
+    const kept=hold.find(([b])=>shown(b));
+    if(!first&&kept&&!$('top').contains(kept[0])){const dy=kept[0].getBoundingClientRect().top-kept[1];if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'})}
+    was.forEach((a,b)=>{if(!shown(b))return;const z=b.getBoundingClientRect();if(!view(z))return;const dx=a.left-z.left,dy=a.top-z.top,s=b.classList.contains('flip')?a.width/z.width:1;
+      if(b.classList.contains('flip')?Math.abs(s-1)<.01:Math.abs(dy)<1&&Math.abs(dx)<1)return;
+      if(b.classList.contains('flip')){const p=b.closest('figure');b._fly=b.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
+      else if(!b.querySelector('.flip'))b._fly=b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  }
+  camera(base); document.body.classList.toggle('deep',base>.4); dial(base);
+}
+function dial(d){
+  const b=$$('button',$('stops')), k=clamp(d,0,MAX), i=Math.min(MAX-1,Math.floor(k)), t=k-i, n=Math.round(k);
+  $('knob').style.cssText=`transform:translateX(${lerp(b[i].offsetLeft,b[i+1].offsetLeft,t)}px);width:${lerp(b[i].offsetWidth,b[i+1].offsetWidth,t)}px`;
+  b.forEach((x,j)=>x.setAttribute('aria-pressed',j===n));
+}
+
+const set=d=>{base=d;render()};
+function go(target){ cancelAnimationFrame(anim); const from=base, t0=performance.now(), ms=still?0:260+240*Math.abs(target-from);
+  const tick=now=>{const t=ms?clamp((now-t0)/ms,0,1):1; set(lerp(from,target,1-Math.pow(1-t,3))); if(t<1)anim=requestAnimationFrame(tick)}; anim=requestAnimationFrame(tick) }
+function aim(){ // the blocks closest to the fingers, nearest first
+  const far=b=>{const r=b.getBoundingClientRect();return (pointer.y<r.top?r.top-pointer.y:pointer.y>r.bottom?pointer.y-r.bottom:0)+(pointer.x<r.left||pointer.x>r.right?40:0)};
+  near=blocks.filter(shown).map(b=>[b,far(b)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]); order() }
+function begin(){ if(pinchFrom!==null)return; cancelAnimationFrame(anim); aim(); pinchFrom=raw=base; $('hint').classList.add('off') }
+function move(d){ if(d<0)d=d*.25; if(d>MAX)d=MAX+(d-MAX)*.25; set(clamp(d,-.18,MAX+.18)) }
+function end(){ if(pinchFrom===null)return; if(pinchFrom<.2&&base<-.08){pinchFrom=null;location.href='../index.html#thought-map';return} // pinching out past the first level leads home
+  const d=base, dir=Math.sign(d-pinchFrom), target=clamp(Math.round(d+dir*.22),0,MAX); pinchFrom=null; go(target) }
+
+const area=$('case'); let gesture=false;
+addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY}},{passive:true});
+// Trackpad pinch: Chrome, Edge and Firefox send it as a wheel event with ctrlKey. Plain scrolling is untouched.
+const born=performance.now(); // the pinch that opened this page from home may still be running; let it finish first
+area.addEventListener('wheel',e=>{ if(!e.ctrlKey||gesture)return; e.preventDefault(); if(performance.now()-born<700)return; pointer={x:e.clientX,y:e.clientY}; begin();
+  raw-=clamp(e.deltaY,-24,24)*.015; move(raw); clearTimeout(idle); idle=setTimeout(end,170) },{passive:false});
+// Safari has its own gesture events.
+let g0=0;
+area.addEventListener('gesturestart',e=>{e.preventDefault();gesture=true;pointer={x:e.clientX,y:e.clientY};begin();g0=base});
+area.addEventListener('gesturechange',e=>{e.preventDefault();move(g0+Math.log2(e.scale)*1.5)});
+area.addEventListener('gestureend',e=>{e.preventDefault();gesture=false;end()});
+// Two fingers on a touch screen.
+let t0=0; const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+area.addEventListener('touchstart',e=>{if(e.touches.length!==2||gesture)return;pointer={x:(e.touches[0].clientX+e.touches[1].clientX)/2,y:(e.touches[0].clientY+e.touches[1].clientY)/2};begin();t0=gap(e.touches);g0=base},{passive:true});
+area.addEventListener('touchmove',e=>{if(e.touches.length!==2||gesture||!t0)return;e.preventDefault();move(g0+Math.log2(gap(e.touches)/t0)*1.5)},{passive:false});
+area.addEventListener('touchend',e=>{if(e.touches.length<2&&t0){t0=0;end()}});
+// Buttons and keys do the same thing, around the middle of the screen. Cmd/Ctrl with + or − stays the browser's own zoom.
+const jump=d=>{$('hint').classList.add('off');pointer={x:innerWidth*.25,y:innerHeight*.35};aim();go(clamp(d,0,MAX))};
+$('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.d)});
+$$('.step').forEach(b=>b.addEventListener('click',()=>jump(Math.round(base)+ +b.dataset.step)));
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='+'||e.key==='=')jump(Math.round(base)+1);if(e.key==='-')jump(Math.round(base)-1)});
+let width=0; const settle=()=>{if(innerWidth===width&&small())return;width=innerWidth;render(true)};
+addEventListener('resize',settle);
+
+const film=$('case').querySelector('.film video');
+new IntersectionObserver(([e])=>{if(still)return;e.isIntersecting?film.play().catch(()=>{}):film.pause()},{threshold:.35}).observe(film);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i._again){i._again=1;setTimeout(()=>i.src=i.src,500)}},true);
+addEventListener('load',async()=>{for(const i of document.images){const p=new Image();p.src=i.src;await p.decode().catch(()=>{})}});
+order(); document.fonts.ready.then(settle); settle();
+</script>
+</body>
+</html>

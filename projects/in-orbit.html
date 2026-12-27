@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- data-l="1..3" is the depth at which a piece appears: 0 = 5 seconds, 1 = 1 minute, 2 = 5 minutes, 3 = everything. ?depth=0..3 opens the page there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="In Orbit is a ring of light on the floor. Walk into it with other people, and where you all stand decides what plays.">
+<title>In Orbit, by Shao-Yu Lin</title>
+<link rel="icon" href="../assets/images/home/icon.svg">
+<link rel="stylesheet" href="../assets/css/case.css">
+<style>
+@media(min-width:821px){.canvas{-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}}
+.canvas{view-transition-name:in-orbit;background:#e8ebee}
+.canvas canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+@media(min-width:821px){.col{width:min(36vw,560px)}}
+.col{pointer-events:none}.col a{pointer-events:auto}
+.lead{max-width:22em}
+.shots{display:grid;grid-template-columns:var(--cols,1.39fr 1.8fr);gap:14px;margin-top:52px}
+.shots video,.shots img{border-radius:16px;height:100%;object-fit:cover;background:#111}
+.shots figcaption{text-align:left}
+.shots.even{--cols:1.08fr 1.6fr}.shots.even .m{aspect-ratio:auto;height:clamp(260px,38vw,560px)}
+.shots .m{overflow:hidden;border-radius:16px}.shots.dance .m{height:clamp(240px,31vw,460px)}
+svg text{font:400 16px F,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft)}svg .b{font-weight:700}
+.draw{display:block;width:100%;height:auto;overflow:visible}
+.between .n{font-weight:700;font-size:44px;letter-spacing:-.02em}
+.flys{display:block;width:100%;height:auto;overflow:visible;margin-top:46px}.flys text{font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 34px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps>div{display:flex;align-items:center;gap:16px}.steps svg{flex:none;width:104px;height:78px}.steps p{margin:0;font-size:16px;line-height:1.4}
+.js .shots[data-l].in{display:grid}
+.leave{padding:0 var(--pad);margin-top:17vh;font-size:clamp(20px,1.7vw,25px)}
+@media(max-width:820px){.top{padding:10px 14px}.top a{display:inline-block;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 12px}.shots,.shots.even{grid-template-columns:minmax(0,1fr)}.shots.dance .m,.shots.even .m{height:auto}.steps{grid-template-columns:minmax(0,1fr);gap:14px}.between .n{font-size:52px}.between text{font-size:21px}.flys text{font-size:26px}}
+</style>
+</head>
+<body data-level="0">
+<main class="case" id="case">
+<div class="top"><a href="../index.html#in-orbit">← Shao-Yu Lin</a></div>
+
+<div class="stage" id="stage">
+ <div class="back"><div class="canvas" id="canvas"><canvas id="floor" role="img" aria-label="A ring of twelve kinds of music on the floor, seen from above. Three people stand in it. A green point in the middle of them picks what plays. The blue person follows your pointer."></canvas></div></div>
+ <div class="col" id="col">
+  <header id="top">
+   <h1>In Orbit</h1>
+   <p class="lead">A ring of light on the floor. Walk in with other people, and where you all stand decides what plays.</p>
+   <p class="by" data-l="1">Made with Louis Schimetschek, Niklas Dietl and Nicole Pehr in 2026.</p>
+   <dl class="facts" data-l="2">
+    <dt>When</dt><dd>March to July 2026</dd>
+    <dt>Where</dt><dd>Prototyping course, Interactive Media Systems, TH Augsburg</dd>
+    <dt>What</dt><dd>A projection on the floor, twelve kinds of music and the people who walk in</dd>
+   </dl>
+  </header>
+  <section class="ch" data-l="1">
+   <h2>No screen. No button. Just where you stand.</h2>
+   <p>Twelve kinds of music sit around the ring. Come close to one and it lights up. Step inside and its sub-genres open around you.</p>
+   <p data-l="2">The green point is the middle of everyone in the ring. It plays the sub-genre it is closest to. One step from you moves it a little. To take it all the way across, you need the others.</p>
+   <p data-l="3">When the ring is empty, spots of light wander through it and show what it does, so nobody has to go first.</p>
+   <p class="by" data-l="1">You are the blue one. Move across the ring.</p>
+  </section>
+ </div>
+</div>
+
+<section class="ch wide" data-l="1">
+ <h2>Nobody picks the song alone.</h2>
+ <p>Walk together and the music comes with you. Drift apart and it lands somewhere in between.</p>
+ <div class="shots even block" data-l="1">
+  <figure><div class="m"><img loading="lazy" src="../assets/images/projects/in-orbit/together.webp" alt="Two people in socks at the edge of the ring. White lines run from their feet to a green point between them."></div><figcaption data-l="2">A line runs from each person to the green point.</figcaption></figure>
+  <figure><div class="m"><img loading="lazy" src="../assets/images/projects/in-orbit/pointing.webp" alt="One person points at a dot on the floor while another stands at the far side of the ring. Behind them the word Rock glows blue."></div><figcaption data-l="2">“Rock” lights up behind the person who came in there.</figcaption></figure>
+ </div>
+</section>
+
+<section class="ch wide big" data-l="1">
+ <h2>Found your song? Dance.</h2>
+ <p>In Dance Mode the map gives way to light, and the music stays put however you move.</p>
+ <div class="shots dance block" data-l="1">
+  <figure><div class="m"><video muted loop playsinline preload="none" poster="../assets/images/projects/in-orbit/dance.jpg" src="../assets/images/projects/in-orbit/dance.mp4" aria-label="Two people dancing in the ring while violet light pools at their feet"></video></div></figure>
+  <figure><div class="m"><video muted loop playsinline preload="none" poster="../assets/images/projects/in-orbit/floor.jpg" src="../assets/images/projects/in-orbit/floor.mp4" aria-label="The ring from above in Dance Mode, with blue light moving inside it"></video></div></figure>
+ </div>
+ <p class="quote" data-l="2">“I was really encouraged by the dance mode, so now is the time to dance.”</p>
+ <p data-l="2">From an interview after trying it. The clips here are silent.</p>
+</section>
+
+<section class="ch wide" data-l="1">
+ <div class="two">
+  <div>
+   <h2>Music has become a private universe.</h2>
+   <p>Your headphones, your playlist, picked for you by an app. In Orbit puts music back between people.</p>
+   <p data-l="2">It borrows from proxemics, Edward Hall’s theory of how people use distance. We step closer or keep away without thinking about it, and others read it at once. We wanted music to read it too.</p>
+   <p data-l="3">So it doesn’t recommend, and it doesn’t predict. It sets up the chance of hearing something you wouldn’t have looked for, and then gets out of the way.</p>
+  </div>
+  <figure class="stick"><svg class="draw" viewBox="0 0 560 400" role="img" aria-label="Edward Hall’s four distances around a person, drawn as circles: intimate, personal, social and public.">
+   <g fill="none" stroke="#c4ccd5" stroke-width="1.5"><ellipse cx="280" cy="210" rx="272" ry="168" stroke-dasharray="3 6"/><ellipse cx="280" cy="210" rx="200" ry="122"/><ellipse cx="280" cy="210" rx="130" ry="78"/></g><ellipse cx="280" cy="210" rx="66" ry="38" fill="#e2ebfb"/>
+   <g fill="#2f67d8"><path id="foot" d="M-5-15C2-17 7-10 6-2C5 5 7 10 4 15C1 19-6 18-7 12C-8 5-11-13-5-15Z" transform="translate(269 206)"/><path d="M5-15C-2-17-7-10-6-2C-5 5-7 10-4 15C-1 19 6 18 7 12C8 5 11-13 5-15Z" transform="translate(291 206)"/></g>
+   <g text-anchor="middle"><text class="b" x="280" y="267">Intimate</text><text x="280" y="310">Personal</text><text x="280" y="353">Social</text><text class="s" x="280" y="396">Public</text></g></svg>
+   <figcaption data-l="2">Hall’s four distances, after the sketch in our presentation.</figcaption></figure>
+ </div>
+</section>
+
+<section class="ch wide" data-l="1">
+ <div class="two">
+  <div>
+   <h2>Blues rock lives between blues and rock.</h2>
+   <p>The map comes from how real releases are tagged. So the floor between two kinds of music is never empty.</p>
+   <p data-l="2">For each of the twelve we looked at 100 releases in MusicBrainz, an open music database, and counted their other tags. Blues rock was on 56 of the blues releases and on 41 of the rock ones. It belongs to both, so it gets a place between them.</p>
+   <p data-l="3">The tags come from the people who use MusicBrainz, so it’s a map of how listeners file music, not of music itself. The songs are short previews from iTunes, and one fades into the next in 0.7 seconds.</p>
+  </div>
+  <figure class="stick"><svg class="draw between" id="between" viewBox="0 0 560 330" role="img" aria-label="Of 100 blues releases, 56 were also tagged blues rock. Of 100 rock releases, 41 were."></svg>
+   <figcaption>Each dot is one release. The filled ones are also tagged blues rock.</figcaption></figure>
+ </div>
+ <div class="block" data-l="2"><h3>Five places in between</h3><svg class="flys" id="flys" role="img" aria-label="Releases out of 100 that carry each in-between tag. Blues rock: 56 blues, 41 rock. Pop rock: 31 pop, 33 rock. Latin rock: 23 latin, 22 rock. Country blues: 11 country, 21 blues. Latin jazz: 14 latin, 9 jazz."></svg>
+ <p style="font-size:15px;color:var(--soft);max-width:none">Releases out of 100 on each side that also carry the tag. MusicBrainz, May 2026.</p></div>
+</section>
+
+<section class="ch wide way" data-l="1" aria-label="How it got here">
+ <div class="steps block">
+  <div><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#15181d" stroke-width="3"><path d="M96 208L78 290M304 208L322 290"/><path d="M42 150V162C42 208 113 246 200 246S358 208 358 162V150" fill="#fff"/><ellipse cx="200" cy="150" rx="158" ry="84" fill="#fff"/><path d="M112 124Q200 96 292 140M112 124Q130 176 200 198M292 140Q276 184 200 198" stroke="#9aa4b1"/></g><ellipse cx="112" cy="124" rx="32" ry="18" fill="#de5a55"/><ellipse cx="292" cy="140" rx="32" ry="18" fill="#2f7be8"/><ellipse cx="200" cy="198" rx="32" ry="18" fill="#efb23a"/><ellipse cx="200" cy="152" rx="20" ry="11" fill="#37c332"/></svg><p>It began as pucks on a table.</p></div>
+  <div><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="200" cy="150" r="126" fill="none" stroke="#15181d" stroke-width="3"/><path d="M128 188L200 150L252 82M200 150L272 206" fill="none" stroke="#9aa4b1" stroke-width="3"/><circle cx="200" cy="150" r="12" fill="#37c332"/><g id="walkers"></g></svg><p>The table went away, and people became the pucks.</p></div>
+  <div><svg viewBox="0 0 400 300" aria-hidden="true"><rect x="104" y="54" width="192" height="192" fill="#dfe3e8" transform="rotate(-2 200 150)"/><circle cx="200" cy="150" r="74" fill="#cfd5dc" stroke="#fff" stroke-width="16"/><g id="crowd"></g></svg><p>Then it became a ring of light on the floor.</p></div>
+ </div>
+</section>
+
+<p class="leave" data-l="1"><a href="../index.html#in-orbit">Back to all work</a></p>
+<div class="end" data-l="1"></div>
+</main>
+
+<div class="hint" id="hint"><span></span>Pinch to read deeper</div>
+<div class="dial" role="group" aria-label="How long do you have?">
+ <button class="step" data-step="-1" aria-label="Read less">−</button>
+ <div class="stops" id="stops"><div class="knob" id="knob"></div>
+  <button data-d="0">5 sec</button><button data-d="1">1 min</button><button data-d="2">5 min</button><button data-d="3">Everything</button></div>
+ <button class="step" data-step="1" aria-label="Read more">+</button>
+</div>
+
+<script src="../assets/js/in-orbit.js"></script>
+<script src="../assets/js/case.js"></script>
+</body>
+</html>

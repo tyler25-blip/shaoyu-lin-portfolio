@@ -1,321 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shao-Yu Lin — UX & Product Designer</title>
-  <meta name="description" content="Portfolio of Shao-Yu Lin (Tyler) — UX & product designer based in Munich, bridging industrial design, HCI, and user research." />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Shao-Yu Lin, HCI designer</title>
+<meta name="description" content="Shao-Yu Lin is an HCI designer in Munich. I design things that help without taking over.">
+<meta property="og:title" content="Shao-Yu Lin, HCI designer">
+<meta property="og:description" content="I design things that help without taking over.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyler25-blip.github.io/shaoyu-lin-portfolio/">
+<meta property="og:image" content="https://tyler25-blip.github.io/shaoyu-lin-portfolio/assets/images/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/home/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Frutiger-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-  <div class="cursor" aria-hidden="true"><div class="cursor__inner"><span class="cursor__label">↗</span></div></div>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="nav">
+  <a class="me" href="#top">Shao-Yu Lin</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="product.html">Product design</a><a href="#about">About</a></nav>
+</header>
 
-  <!-- Nav -->
-  <nav class="nav">
-    <a href="#top" class="nav__brand">Shao-Yu Lin — Tyler</a>
-    <div class="nav__links">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
+<main id="top">
+<section class="hero">
+  <h1>I design things that help without <span>taking over.</span></h1>
+  <p>HCI designer in Munich. UX design working student at SAP, studying Interactive Media Systems in Augsburg. Trained as an industrial designer in Taipei.</p>
+</section>
+
+<section id="work" aria-label="Work">
+
+  <article class="panel tm" id="thought-map">
+    <div class="copy">
+      <h2>Thought Map</h2>
+      <p>Lay out the worry you keep replaying. The AI suggests a card. It only stays if you say yes.</p>
+      <a class="go" href="projects/thought-map.html">See Thought Map</a>
     </div>
-    <a href="#contact" class="nav__contact">Contact</a>
-  </nav>
+    <div class="board" id="board">
+      <svg id="lines" aria-hidden="true"></svg>
+      <div class="card e" id="e1">Four laid off in March</div>
+      <div class="card e" id="e2">Told him: baby in October</div>
+      <div class="card e" id="e3">Anna quit, I do her work too</div>
+      <div class="card e" id="e4">Boss: “we need to talk tomorrow”</div>
+      <div class="card e" id="e5">Replaying how he said it</div>
+      <div class="card t" id="t2" data-to="e2">A baby costs them more</div>
+      <div class="card t" id="t4" data-to="e4">I’m next</div>
+      <div class="card t" id="t5" data-to="e5" data-tag="Felt">Chest tight all evening</div>
+      <div class="card a ask" id="a2" data-to="t4">Only I know the billing system</div>
+      <div class="card a ask" id="a1" data-to="t4">March: nobody got a heads-up</div>
+      <div class="card a ask" id="a3" data-to="t4">“We need to talk” isn’t a verdict</div>
+      <div class="card s ask" id="n1" data-to="e5" data-below>Ask him first what it’s about</div>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </article>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <canvas class="hero__particles" aria-hidden="true"></canvas>
-      <h1 class="hero__statement reveal">UX &amp; Product Designer<br /><span class="hero__dot" aria-hidden="true"></span>bridging industrial design, HCI &amp; user research</h1>
-      <span class="hero__corner hero__corner--left">Munich</span>
-      <span class="hero__corner hero__corner--right">©2026</span>
-    </section>
-
-    <!-- Work -->
-    <section class="section" id="work">
-      <div class="wrap">
-        <header class="section__head reveal">
-          <div>
-            <p class="eyebrow">Selected Work · 2023 — 2025</p>
-            <h2>Eight projects,<br />strongest first.</h2>
-          </div>
-          <p class="lede">
-            From early-stage user research and product UX to interactive installations and speculative objects — each piece worked the same question: how can design feel intelligent and still stay human?
-          </p>
-        </header>
-
-        <div class="work-list">
-
-          <a class="work-item reveal" href="projects/pangolin.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">01</p>
-              <h3 class="work-item__name">Pangolin</h3>
-              <p class="work-item__desc">User research and prototyping for a modular outdoor pack that reconfigures to the way you move.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2024</dd></div>
-                <div><dt>Role</dt><dd>UX Intern</dd></div>
-                <div><dt>Scope</dt><dd>User Research · Prototyping</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/pangolin/cover.png" alt="Pangolin — modular outdoor pack UX research" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/hikari.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">02</p>
-              <h3 class="work-item__name">Hikari</h3>
-              <p class="work-item__desc">A biometric smart-ring service turning Gen Z stress into self-awareness and healthier habits.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2025</dd></div>
-                <div><dt>Role</dt><dd>Research · Industrial Design</dd></div>
-                <div><dt>Scope</dt><dd>Research · Service Design · Hi-fi Prototype</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/hikari/cover.png" alt="Hikari — stress-relief smart-ring service for Gen Z" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/trash-to-treasure.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">03</p>
-              <h3 class="work-item__name">Trash to Treasure</h3>
-              <p class="work-item__desc">A gamified upcycling app teaching children sustainability through hands-on creation.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2025</dd></div>
-                <div><dt>Role</dt><dd>UX Designer</dd></div>
-                <div><dt>Scope</dt><dd>Personas · Journey Mapping · IA</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/trash-to-treasure/cover.png" alt="Trash to Treasure — children's upcycling app" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/lively.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">04</p>
-              <h3 class="work-item__name">Lively</h3>
-              <p class="work-item__desc">A children's vacuum-Polaroid toy that turns moments in nature into tangible keepsakes.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2023</dd></div>
-                <div><dt>Role</dt><dd>Product / UX</dd></div>
-                <div><dt>Scope</dt><dd>User Interviews · Concept · CMF</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/lively/cover.png" alt="Lively — children's vacuum-Polaroid toy" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/lightfull.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">05</p>
-              <h3 class="work-item__name">Lightfull Studio</h3>
-              <p class="work-item__desc">Game-style UI for a touch-driven interactive wall at a cybersecurity exhibition.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2024</dd></div>
-                <div><dt>Role</dt><dd>UI Designer</dd></div>
-                <div><dt>Scope</dt><dd>Game Flow · Interface · Installation</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/lightfull/cover.png" alt="Lightfull Studio — interactive cybersecurity wall" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/viewsonic.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">06</p>
-              <h3 class="work-item__name">ViewSonic</h3>
-              <p class="work-item__desc">Globally-adapted UI and marketing visuals for premium projector launches.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2023</dd></div>
-                <div><dt>Role</dt><dd>Graphic / UI Intern</dd></div>
-                <div><dt>Scope</dt><dd>Marketing UI · Localization</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/viewsonic/cover.png" alt="ViewSonic — globally-adapted marketing UI" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/ecotrapod.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">07</p>
-              <h3 class="work-item__name">Ecotrapod</h3>
-              <p class="work-item__desc">A coastal-regeneration module merging wave dissipation with the aesthetics of ocean sustainability.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2024</dd></div>
-                <div><dt>Role</dt><dd>Product Design</dd></div>
-                <div><dt>Scope</dt><dd>Concept · Sustainability · CMF</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/ecotrapod/cover.png" alt="Ecotrapod — coastal regeneration module" loading="lazy" />
-            </div>
-          </a>
-
-          <a class="work-item reveal" href="projects/ecoshell-track.html" data-cursor="view">
-            <div class="work-item__info">
-              <p class="work-item__index">08</p>
-              <h3 class="work-item__name">Ecoshell Track</h3>
-              <p class="work-item__desc">A running-track surface made from recycled oyster shells.</p>
-              <dl class="work-item__specs">
-                <div><dt>Year</dt><dd>2024</dd></div>
-                <div><dt>Role</dt><dd>Product Design</dd></div>
-                <div><dt>Scope</dt><dd>Material R&amp;D · Concept</dd></div>
-              </dl>
-            </div>
-            <div class="work-item__media">
-              <img src="assets/images/projects/ecoshell-track/cover.png" alt="Ecoshell Track — running track from recycled oyster shells" loading="lazy" />
-            </div>
-          </a>
-
-        </div>
+  <article class="panel tt" id="texttune">
+    <div class="copy">
+      <h2>TextTune</h2>
+      <p>Pinch a paper until it reads at your level.</p>
+      <a class="go" href="projects/texttune.html">See TextTune</a>
+    </div>
+    <div class="paper">
+      <div class="sheet" id="sheet"><p class="gist">Academic writing is hard to read. TextTune makes it easier, so you can start where you are.</p></div>
+      <div class="depth">
+        <input type="range" id="depth" min="0" max="3" step="any" value="0" aria-label="How much of the paper to show" aria-valuetext="5%">
+        <div class="marks" id="marks" aria-hidden="true"><span>5%</span><span>50%</span><span>100%</span><span>150%</span></div>
       </div>
-    </section>
+    </div>
+  </article>
 
-    <!-- About + Awards -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="about">
-          <div class="about__text reveal">
-            <p class="eyebrow">About</p>
-            <h2>Design that feels intelligent yet deeply human.</h2>
-            <p>
-              I'm Tyler — a Taiwanese designer based in Munich, now studying Interactive Media Systems with an HCI focus at TH Augsburg. My path began in industrial design at Taiwan Tech, turned toward UX during a design exchange in Munich, and keeps leaning into the space where research, interaction, and craft quietly meet.
-            </p>
-            <p>
-              Across Taiwan, Germany, and cross-cultural teams, I've worked the full arc of the design process — from user interviews and empathy mapping, through rapid prototyping, to production-ready UI. I care about strategy as much as pixels: why something is made, and how it can feel effortless once it reaches someone.
-            </p>
-            <p>
-              Outside of projects, I like quiet trails, slow coffee, and the kind of objects that become friends over time.
-            </p>
-          </div>
-
-          <aside class="about__side">
-            <div class="awards reveal" data-delay="1">
-              <h3>Awards</h3>
-              <ul>
-                <li>iF Student Design Award <span>2023 · 2024</span></li>
-                <li>Golden Pin — Best of the Year <span>2024</span></li>
-                <li>IDA Design Award — Gold <span>2024</span></li>
-                <li>Architecture Master Prize <span>2024</span></li>
-              </ul>
-            </div>
-
-            <div class="awards reveal" data-delay="2">
-              <h3>Education</h3>
-              <ul>
-                <li>M.A. Interactive Media Systems — HCI <span>TH Augsburg · 2026 →</span></li>
-                <li>Design Exchange — AI-driven design <span>HM München · 24–25</span></li>
-                <li>B.A. Industrial Design <span>NTUST · 20–25</span></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Experience -->
-        <header class="section__head reveal" style="margin-top: var(--space-4xl);">
-          <div>
-            <p class="eyebrow">Experience</p>
-            <h2>Recent work experience</h2>
-          </div>
-          <p class="lede">
-            Three roles across Taiwan — from global marketing visuals at ViewSonic, to UX research at Pangolin, to UI for exhibition-scale installations with Lightfull Studio.
-          </p>
-        </header>
-
-        <div class="exp">
-          <div class="exp-row reveal">
-            <div class="exp-row__time">Jul 2023 — Jan 2026</div>
-            <div class="exp-row__role">
-              UI Designer
-              <small>Lightfull Studio — gaming UI, interactive wall for a cybersecurity exhibition</small>
-            </div>
-            <div class="exp-row__place">Taipei · Remote</div>
-          </div>
-          <div class="exp-row reveal" data-delay="1">
-            <div class="exp-row__time">Mar 2024 — Aug 2024</div>
-            <div class="exp-row__role">
-              Product Design Intern (UX)
-              <small>Pangolin — early-stage research and prototyping for an outdoor pack line</small>
-            </div>
-            <div class="exp-row__place">Taipei</div>
-          </div>
-          <div class="exp-row reveal" data-delay="2">
-            <div class="exp-row__time">Jul 2023 — Dec 2023</div>
-            <div class="exp-row__role">
-              Graphic Design Intern
-              <small>ViewSonic — digital marketing assets and regionally-adapted UI</small>
-            </div>
-            <div class="exp-row__place">New Taipei</div>
-          </div>
-        </div>
-
-        <!-- Skills -->
-        <header class="section__head reveal" style="margin-top: var(--space-4xl);">
-          <div>
-            <p class="eyebrow">Toolkit</p>
-            <h2>Research, pixels,<br />and the bits in between.</h2>
-          </div>
-        </header>
-
-        <div class="skills">
-          <div class="skill-card reveal">
-            <h3>Design</h3>
-            <ul>
-              <li>Figma</li><li>Framer</li><li>Adobe CC</li><li>Rhino</li><li>KeyShot</li><li>3D Printing</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal" data-delay="1">
-            <h3>UX Methods</h3>
-            <ul>
-              <li>User Research</li><li>Usability Testing</li><li>Empathy Mapping</li><li>Personas</li><li>Journey Mapping</li><li>IA · Prototyping</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal" data-delay="2">
-            <h3>Development</h3>
-            <ul>
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>AI-assisted Dev</li>
-            </ul>
-          </div>
-          <div class="skill-card reveal" data-delay="3">
-            <h3>Languages</h3>
-            <ul>
-              <li>Mandarin — native</li><li>English — C1</li>
-            </ul>
-          </div>
-        </div>
+  <article class="panel orbit" id="in-orbit">
+    <div class="floor">
+      <div class="copy">
+        <h2>In Orbit</h2>
+        <p>There is no screen and no button. Where you stand decides what you hear.</p>
+        <a class="go" href="projects/in-orbit.html">See In Orbit</a>
       </div>
-    </section>
+      <svg id="ring" viewBox="-340 -340 680 680" role="img" aria-label="A ring of twelve music genres on the floor. Three coloured dots stand for three people. The point between them picks the music."></svg>
+      <p class="how"><span class="mouse">Move across the ring. You are blue.</span><span class="touch">Drag across the ring. You are blue.</span></p>
+    </div>
+    <video class="real" muted loop playsinline preload="none" poster="assets/images/home/in-orbit.jpg" src="assets/images/home/in-orbit.mp4" aria-label="Two people dancing inside the projected ring while blue light pools at their feet"></video>
+  </article>
 
-    <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="contact reveal">
-          <p class="eyebrow">Let's make something</p>
-          <h2>A calm conversation,<br />over coffee or over pixels.</h2>
-          <p class="lede">
-            Currently in Munich — open to full-time roles, freelance briefs, and collaborations in UX, product, and HCI design.
-          </p>
-          <a href="mailto:shaoyu.tyler@gmail.com" class="contact__email" data-copy-email="shaoyu.tyler@gmail.com">
-            shaoyu.tyler@gmail.com <span aria-hidden="true">→</span>
-          </a>
-          <div class="contact__links">
-            <a href="https://www.linkedin.com/in/shao-yu-lin-tyler25" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="tel:+4915129854581">+49 151 29854581</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="row">
+    <article class="tile wide" id="pangolin">
+      <a href="projects/pangolin.html"><div class="pic worn"><img src="assets/images/home/pangolin.webp" alt="Three people wearing the phone pouch: on a backpack strap, across the body and on the back" loading="lazy" width="2000" height="922"></div>
+      <h3>Pangolin</h3><p>A phone pouch for people who’d rather not look outdoorsy, worn three ways. Concept images made with AI.</p></a>
+    </article>
+    <article class="tile five" id="lively">
+      <a href="projects/lively.html"><div class="pic"><img src="assets/images/home/lively.webp" alt="Lively: a white toy vacuum, two carrying cases and cards with leaves and twigs sealed inside" loading="lazy"></div>
+      <h3>Lively</h3><p>A toy that seals a walk into a card.</p></a>
+    </article>
+    <article class="tile seven" id="focus-anchor">
+      <a href="projects/focus-anchor.html"><div class="pic film"><video muted loop playsinline preload="none" poster="assets/images/home/focus-anchor.jpg" src="assets/images/home/focus-anchor.mp4" aria-label="Focus Anchor asks where you are going when you open a new tab"></video></div>
+      <h3>Focus Anchor</h3><p>It asks where you were going. It never blocks the way.</p></a>
+    </article>
+    <article class="tile four" id="hikari"><a href="projects/hikari.html"><div class="pic"><img src="assets/images/home/hikari.webp" alt="Hikari app screens in lilac and blue" loading="lazy"></div><h3>Hikari</h3><p>A ring and an app that notice stress.</p></a></article>
+    <article class="tile four" id="trash-to-treasure"><a href="projects/trash-to-treasure.html"><div class="pic left"><img src="assets/images/home/trash-to-treasure.webp" alt="Trash to Treasure app screens with a smiling flower" loading="lazy"></div><h3>Trash to Treasure</h3><p>Kids turn rubbish into something to keep.</p></a></article>
+    <article class="tile four" id="lightfull"><a href="projects/lightfull.html"><div class="pic"><img src="assets/images/home/lightfull.webp" alt="Mockup of a hand reaching for a glowing touch wall" loading="lazy"></div><h3>Lightfull</h3><p>Walls you play by touch. Shown as a mockup.</p></a></article>
+  </div>
+</section>
 
-    <footer class="footer">
-      <div class="wrap">© 2026 Shao-Yu Lin · Designed &amp; built in Munich</div>
-    </footer>
-  </main>
+<section class="product" id="product">
+  <h2>Two objects that began as oyster shells.</h2>
+  <div class="row">
+    <article class="tile six"><a href="product.html#ecotrapod"><div class="pic"><img src="assets/images/home/ecotrapod.webp" alt="Ecotrapod: a pale printed block of flowing, hollow curves" loading="lazy"></div><h3>Ecotrapod</h3><p>A wave breaker grown from an equation, then 3D printed.</p></a></article>
+    <article class="tile six"><a href="product.html#ecoshell-track"><div class="pic shell"><img src="assets/images/home/ecoshell-track.webp" alt="Ecoshell Track: a grey running surface over a springy lattice" loading="lazy"></div><h3>Ecoshell Track</h3><p>A running track you repair layer by layer.</p></a></article>
+  </div>
+</section>
 
-  <script src="assets/js/main.js"></script>
+<section class="about" id="about">
+  <img src="assets/images/home/shao.jpg" alt="Shao-Yu Lin, smiling, in a white T-shirt" loading="lazy" width="900" height="900">
+  <div>
+    <h2>I’m Shao.</h2>
+    <p class="big">I trained as an industrial designer at Taiwan Tech. An exchange year in Munich turned me towards interaction design.</p>
+    <p>My work this year keeps coming back to one question: how much should a system do for you, and what should it leave to you?</p>
+    <p>Away from the desk I like quiet trails, slow coffee and objects that become friends over time.</p>
+    <dl>
+      <div><dt>Work</dt><dd>SAP, UX design working student <i>2026</i></dd><dd>Lightfull Studio, UI designer <i>2023 to 2026</i></dd><dd>Pangolin, UX design intern <i>2024</i></dd><dd>ViewSonic, graphic design intern <i>2023</i></dd></div>
+      <div><dt>Studies</dt><dd>M.A. Interactive Media Systems, TH Augsburg <i>since 2026</i></dd><dd>Design exchange, HM Munich <i>2024 to 2025</i></dd><dd>B.A. Industrial Design, Taiwan Tech <i>2020 to 2025</i></dd></div>
+      <div><dt>Recognition</dt><dd>iF Student Design Award, shortlisted <i>2023, 2024</i></dd><dd>Golden Pin Design Award, Best of the Year <i>2024</i></dd><dd>IDA Design Awards, Gold <i>2024</i></dd><dd>Architecture MasterPrize <i>2024</i></dd></div>
+      <div><dt>Languages</dt><dd>Mandarin, English, some German</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="hello" id="contact">
+  <h2>Say hello.</h2>
+  <p><a href="mailto:shaoyu.tyler@gmail.com">shaoyu.tyler@gmail.com</a><a href="https://www.linkedin.com/in/shao-yu-lin-tyler25">LinkedIn</a></p>
+</footer>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

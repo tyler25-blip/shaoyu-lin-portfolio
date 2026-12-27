@@ -1,283 +1,102 @@
 <!DOCTYPE html>
+<!-- data-l="1..3" is the depth at which a piece appears: 0 = 5 seconds, 1 = 1 minute, 2 = 5 minutes, 3 = everything. ?depth=0..3 opens the page there. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trash to Treasure · Shao-Yu Lin</title>
-  <meta name="description" content="A gamified upcycling app teaching children sustainability through making — research, personas, journey mapping, IA, and a hi-fi prototype. Team project, HM Munich." />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="description" content="Trash to Treasure is an app where children turn rubbish into something worth keeping.">
+<title>Trash to Treasure, by Shao-Yu Lin</title>
+<link rel="icon" href="../assets/images/home/icon.svg">
+<link rel="stylesheet" href="../assets/css/case.css">
+<link rel="stylesheet" href="../assets/css/case-photo.css">
+<style>
+.canvas{view-transition-name:trash-to-treasure}
+:root{--bg:#fbf7e6;--leaf:#7f9b45;--sun:#e9a035;--ink2:#514b78}
+.try{background:var(--bg);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.try svg{display:block;width:100%;height:min(66vh,560px)}.ctl{padding:30px 44px 30px 0}.ctl .btn{background:var(--leaf);min-width:240px}.ctl ol{list-style:none;margin:0 0 30px;padding:0;font-size:21px;line-height:1.3}.ctl li{padding:9px 0;color:#7a765f}.ctl li.now{color:var(--ink);font-weight:700}.ctl li.ok::before{content:"✓ ";color:var(--leaf)}
+.modes{gap:34px}.modes .ph{background:var(--c);border-radius:22px;height:clamp(380px,37vw,540px);overflow:hidden;padding-top:40px}.modes img{width:min(66%,270px);height:auto;margin:0 auto;filter:drop-shadow(0 14px 26px rgba(70,60,30,.22))}
+.loop{display:block;width:100%;margin-top:44px}.loop text{font:700 22px F,Arial,sans-serif;fill:#fff;text-anchor:middle}
+.bars{margin-top:44px;display:grid;gap:22px}.bars>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 30px;align-items:center;font-size:21px;line-height:1.3}.bars .t{background:#f1eedd;border-radius:99px;height:44px}.bars i{display:flex;align-items:center;justify-content:flex-end;padding-right:18px;height:100%;border-radius:99px;background:var(--leaf);width:calc(var(--v)/5*100%);color:#fff;font-style:normal;font-weight:700}
+@media(max-width:820px){.try{grid-template-columns:minmax(0,1fr)}.try svg{height:auto;aspect-ratio:52/44}.ctl{padding:0 22px 30px}.ctl .btn{width:100%}.modes .ph{height:400px}.bars>div{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
-<body>
-  <div class="cursor" aria-hidden="true"><div class="cursor__inner"><span class="cursor__label">↗</span></div></div>
+<body data-level="0">
+<main class="case" id="case">
+<div class="top"><a href="../index.html#trash-to-treasure">← Shao-Yu Lin</a></div>
 
-  <nav class="nav">
-    <a href="../index.html" class="nav__brand">Shao-Yu Lin — Tyler</a>
-    <div class="nav__links">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#about">About</a>
-    </div>
-    <a href="../index.html#contact" class="nav__contact">Contact</a>
-  </nav>
+<div class="stage" id="stage">
+ <div class="back"><div class="canvas" id="canvas"><div class="scene"><img src="../assets/images/projects/trash-to-treasure/phones.webp" width="3000" height="1738" alt="Five app screens: a smiling flower says congratulations, a home page, a winding story path, a gallery of projects, and the final step of a plant farm made from milk cartons." id="photo"></div></div></div>
+ <div class="col" id="col">
+  <header id="top">
+   <h1>Trash to Treasure</h1>
+   <p class="lead">An app where kids turn rubbish into something to keep.</p>
+   <dl class="facts" data-l="2">
+    <dt>When</dt><dd>2025</dd>
+    <dt>What</dt><dd>An app prototype for children from 6 to 12</dd>
+    <dt>Where</dt><dd>Circular Experience Design course, Munich University of Applied Sciences</dd>
+    <dt>Team</dt><dd>Four people</dd>
+   </dl>
+  </header>
+  <section class="ch" data-l="1">
+   <h2>They know how to recycle. Not why.</h2>
+   <p>That’s what we heard from children. So here the lesson is something you make, not something you’re told.</p>
+   <p data-l="2">The phone shows the way. The making happens on the kitchen table, with the things that were going in the bin.</p>
+   <p data-l="3">We hoped it would leave them with one question: where does this come from, and where will it go after I use it?</p>
+  </section>
+ </div>
+</div>
 
-  <main id="top">
-    <!-- Snapshot -->
-    <section class="project-hero">
-      <div class="wrap">
-        <div class="project-hero__card reveal">
-          <div class="project-hero__eyebrow">
-            <span>03</span><span>UX</span><span>Mobile App</span><span>2025</span>
-          </div>
-          <h1 class="project-hero__title">Trash to Treasure</h1>
-          <p class="project-hero__lede">
-            A gamified upcycling app that teaches children sustainability by making — turning everyday trash into keepsakes worth keeping.
-          </p>
-          <dl class="meta-grid">
-            <div><dt>Role</dt><dd>UX Designer · team of 4</dd></div>
-            <div><dt>Timeline</dt><dd>2025 · HM Munich</dd></div>
-            <div><dt>Tools</dt><dd>Figma · FigJam</dd></div>
-            <div><dt>Scope</dt><dd>Research · IA · UI</dd></div>
-          </dl>
-          <div class="cs-outcome">
-            <span class="cs-outcome__label">Key outcome</span>
-            <p class="cs-outcome__text">A full UX process — 4 personas, an end-to-end journey map, user flow and IA — resolved into a gamified hi-fi prototype for children and parents.</p>
-          </div>
-        </div>
+<section class="ch wide" data-l="1">
+ <h2>A milk carton becomes a farm.</h2>
+ <p>One of the projects in the app. Make it here.</p>
+ <div class="try edge block"><svg viewBox="0 0 520 440" id="farm" role="img" aria-label="A milk carton"></svg><div class="ctl"><ol id="todo"></ol><button class="btn" id="make" type="button"></button></div></div>
+ <p class="say" id="say" role="status"></p>
+</section>
 
-        <div class="project-hero__img reveal">
-          <img src="../assets/images/projects/trash-to-treasure/cover.png" alt="Trash to Treasure — children's upcycling app overview" />
-        </div>
-      </div>
-    </section>
+<section class="ch wide" data-l="1">
+ <h2>Follow a story, or just start making.</h2>
+ <div class="row r3 modes block">
+  <div><div class="ph" style="--c:#e4ebcf"><img src="../assets/images/projects/trash-to-treasure/story.webp" width="722" height="1661" alt="A winding path called Whispering Woods with a plant farm and a water drop trail" loading="lazy"></div><h3>Story mode</h3><p>A path through the woods. Each stop is a mission, and finishing one opens the next.</p></div>
+  <div><div class="ph" style="--c:#dcd9ec"><img src="../assets/images/projects/trash-to-treasure/gallery.webp" width="722" height="1659" alt="The upcycling gallery, with time and level for each project" loading="lazy"></div><h3>Gallery mode</h3><p>Pick what you love. Every project says how long it takes, how hard it is and if you need a parent.</p></div>
+  <div><div class="ph" style="--c:#f6dfb4"><img src="../assets/images/projects/trash-to-treasure/flower.webp" width="760" height="1595" alt="A phone with a smiling orange flower: Congratulations! You completed the project Plant farm!" loading="lazy"></div><h3>Step by step</h3><p>Voice, pictures and a list of materials. At the end, a flower is proud of you.</p></div>
+ </div>
+</section>
 
-    <section class="project-body">
-      <div class="wrap">
+<section class="ch wide" data-l="1">
+ <h2>Six children played it.</h2>
+ <p>They gave it marks out of 5.</p>
+ <div class="bars block"><div><span>Fun</span><div class="t"><i style="--v:4.8">4.8</i></div></div><div><span>Easy to understand</span><div class="t"><i style="--v:4.2">4.2</i></div></div><div><span>They understood why we recycle</span><div class="t"><i style="--v:3.9">3.9</i></div></div></div>
+ <p data-l="3">Six is a small group, so we read these as a first impression.</p>
+</section>
 
-        <!-- Problem -->
-        <div class="cs-section reveal">
-          <span class="section-label">01 — Problem</span>
-          <h2 class="project-heading">Sustainability is taught as a rule, not as something you make.</h2>
-          <div class="project-text">
-            <p>
-              Children learn environmental values mostly through instruction, while their hands — and attention — go to screens. Parents want learning that feels real and non-digital; kids want play. Recycling, framed as a chore, rarely becomes a habit that sticks.
-            </p>
-            <p>
-              We designed for children roughly 6–12 and the parents alongside them.
-            </p>
-          </div>
-          <div class="cs-hmw">
-            <p class="cs-hmw__label">How might we</p>
-            <p class="cs-hmw__text">…teach children sustainability through making — so that everyday trash becomes something worth keeping?</p>
-          </div>
-        </div>
+<section class="ch wide" data-l="2">
+ <h2>Nothing in the loop is the end.</h2>
+ <p>Making and using are only the first two steps. The app is about the four that come after.</p>
+ <svg class="loop block" id="loop" role="img" aria-label="A loop: production, use, recycle, remanufacture, replace, educate, and back to production"></svg>
+</section>
 
-        <!-- Research -->
-        <div class="cs-section reveal">
-          <span class="section-label">02 — Research</span>
-          <h2 class="project-heading">We started with real lives, not the product.</h2>
-          <div class="project-text">
-            <p>
-              We interviewed children and parents, built empathy maps to capture each group's mindset, and distilled them into four personas. Crucially, we mapped the full user journey <em>without</em> our product in it — so the design would answer real needs, not assume itself.
-            </p>
-          </div>
+<section class="ch wide" data-l="2" aria-label="How it got here">
+ <div class="steps block">
+  <div><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#15181d" stroke-width="2"><circle cx="24" cy="44" r="13" fill="#e9a035"/><circle cx="48" cy="44" r="13" fill="#b9cb8b"/><circle cx="72" cy="44" r="13" fill="#e9b3c8"/><circle cx="96" cy="44" r="13" fill="#9cc9c9"/></g></svg><p>Interviews, turned into four personas.</p></div>
+  <div><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 52H32V38H54V66H76V24H98V34H112" fill="none" stroke="#7f9b45" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><p>A child’s whole day, mapped without our app in it.</p></div>
+  <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="14" width="34" height="62" rx="7" fill="#eceae0" stroke="#15181d" stroke-width="2"/><path d="M57 45H67M63 40L68 45L63 50" fill="none" stroke="#15181d" stroke-width="2"/><rect x="74" y="14" width="34" height="62" rx="7" fill="#e9a035" stroke="#15181d" stroke-width="2"/></svg><p>Grey wireframes first, then colour.</p></div>
+ </div>
+</section>
 
-          <div class="cs-stats">
-            <div class="cs-stat"><b>2</b><span>user groups · kids &amp; parents</span></div>
-            <div class="cs-stat"><b>4</b><span>personas</span></div>
-            <div class="cs-stat"><b>5</b><span>journey phases</span></div>
-            <div class="cs-stat"><b>1</b><span>hi-fi prototype</span></div>
-          </div>
+<p class="leave" data-l="1"><a href="../index.html#trash-to-treasure">Back to all work</a></p>
+<div class="end" data-l="1"></div>
+</main>
 
-          <ol class="cs-insights">
-            <li class="has-sketch"><span class="n">01</span><div><h4>Kids learn by making.</h4><p>The ritual of collecting, building, and keeping something beats being told why it matters.</p></div>
-              <div class="sketch-mini" aria-hidden="true">
-                <svg viewBox="0 0 150 96" role="img">
-                  <!-- learning by making — building blocks -->
-                  <rect x="34" y="50" width="24" height="24" rx="2"/>
-                  <rect x="62" y="50" width="24" height="24" rx="2"/>
-                  <rect x="48" y="26" width="24" height="24" rx="2"/>
-                  <path d="M100 30 l2.5 6 l6 0 l-5 4.5 l2 6 l-5.5 -3.5 l-5.5 3.5 l2 -6 l-5 -4.5 l6 0 z"/>
-                </svg>
-              </div>
-            </li>
-            <li class="has-sketch"><span class="n">02</span><div><h4>Parents want it to feel real.</h4><p>They favour experiences with an educational, non-screen-first core.</p></div>
-              <div class="sketch-mini" aria-hidden="true">
-                <svg viewBox="0 0 150 96" role="img">
-                  <!-- parent + child, hands-on (not a screen) -->
-                  <circle cx="34" cy="28" r="11"/>
-                  <path d="M17 64 q5 -19 17 -19 q12 0 17 19"/>
-                  <circle cx="66" cy="40" r="8"/>
-                  <path d="M53 66 q4 -14 13 -14 q9 0 13 14"/>
-                  <rect x="96" y="44" width="20" height="30" rx="3"/>
-                  <path d="M98 46 l16 26 M114 46 l-16 26"/>
-                </svg>
-              </div>
-            </li>
-            <li class="has-sketch"><span class="n">03</span><div><h4>Keepsakes create reflection.</h4><p>Turning a creation into something to keep and show drives the kind of pride that makes the lesson last.</p></div>
-              <div class="sketch-mini" aria-hidden="true">
-                <svg viewBox="0 0 150 96" role="img">
-                  <!-- a kept, framed creation — keepsake -->
-                  <rect x="34" y="28" width="46" height="46" rx="4"/>
-                  <path d="M57 64 c -7 -7 -16 -3 -16 4 c 0 7 16 14 16 14 c 0 0 16 -7 16 -14 c 0 -7 -9 -11 -16 -4 z" transform="translate(0,-8) scale(0.62) translate(35,18)"/>
-                  <path d="M92 34 l1.5 5 M100 40 l4 -3 M96 52 l5 2"/>
-                </svg>
-              </div>
-            </li>
-          </ol>
+<div class="hint" id="hint"><span></span>Pinch to come closer</div>
+<div class="dial" role="group" aria-label="How long do you have?">
+ <button class="step" data-step="-1" aria-label="Read less">−</button>
+ <div class="stops" id="stops"><div class="knob" id="knob"></div>
+  <button data-d="0">5 sec</button><button data-d="1">1 min</button><button data-d="2">5 min</button><button data-d="3">Everything</button></div>
+ <button class="step" data-step="1" aria-label="Read more">+</button>
+</div>
 
-          <figure class="img-block reveal">
-            <img src="../assets/images/projects/trash-to-treasure/02.png" alt="Empathy maps and four personas" />
-            <figcaption class="img-caption">Empathy maps and four personas synthesised from interviews — humanising kids and parents into distinct mindsets.</figcaption>
-          </figure>
-        </div>
-
-        <!-- Define -->
-        <div class="cs-section reveal">
-          <span class="section-label">03 — Define</span>
-          <h2 class="project-heading">Mapping the day before the app.</h2>
-
-          <ol class="cs-principles">
-            <li><h4>Learn by making</h4><p>Every lesson is a thing the child builds with their hands.</p></li>
-            <li><h4>Reward progress, not perfection</h4><p>Badges and levels celebrate the trying, not the result.</p></li>
-            <li><h4>Bridge screen and real world</h4><p>The phone guides; the making happens off it.</p></li>
-          </ol>
-
-          <figure class="img-block img-block--full reveal">
-            <img src="../assets/images/projects/trash-to-treasure/03.png" alt="End-to-end user journey map across five phases" />
-            <figcaption class="img-caption">The journey across five phases — Before Use, Setup, Engagement, Sharing &amp; Feedback, Growth &amp; Reuse — with feelings, pain points, and opportunities at each step.</figcaption>
-          </figure>
-
-          <figure class="img-block reveal">
-            <img src="../assets/images/projects/trash-to-treasure/04.png" alt="User flow and information architecture" />
-            <figcaption class="img-caption">User flow translated into an information architecture — Home → Items Manager, Live Data Dashboard, and Project Information.</figcaption>
-          </figure>
-        </div>
-
-        <!-- Ideate → Design -->
-        <div class="cs-section reveal">
-          <span class="section-label">04 — Ideate → Design</span>
-          <h2 class="project-heading">Three ways to play, one habit to build.</h2>
-          <div class="project-text">
-            <p>
-              The app resolves into three modes: a Story Mode that teaches through adventure and badges, a Gallery Mode to pick a project to build, and a voice-assisted Step-by-Step Guide for kids who can't yet read fluently.
-            </p>
-          </div>
-
-          <div class="sketch-row">
-            <div class="sketch-method">
-              <svg viewBox="0 0 120 96" role="img" aria-hidden="true">
-                <rect x="40" y="12" width="40" height="72" rx="6"/>
-                <rect x="46" y="20" width="28" height="24" rx="2"/>
-                <circle cx="50" cy="54" r="2" data-fill/>
-                <circle cx="60" cy="54" r="2"/>
-                <circle cx="70" cy="54" r="2"/>
-                <path d="M48 64 h24 M48 70 h16"/>
-              </svg>
-              <span class="sketch-method__label"><b>Story Mode</b>adventure + badges</span>
-            </div>
-            <div class="sketch-method">
-              <svg viewBox="0 0 120 96" role="img" aria-hidden="true">
-                <rect x="40" y="12" width="40" height="72" rx="6"/>
-                <rect x="46" y="20" width="12" height="12" rx="1.5"/>
-                <rect x="62" y="20" width="12" height="12" rx="1.5"/>
-                <rect x="46" y="36" width="12" height="12" rx="1.5"/>
-                <rect x="62" y="36" width="12" height="12" rx="1.5"/>
-                <path d="M46 58 h28 M46 64 h20 M46 70 h24"/>
-              </svg>
-              <span class="sketch-method__label"><b>Gallery Mode</b>pick a project to build</span>
-            </div>
-            <div class="sketch-method">
-              <svg viewBox="0 0 120 96" role="img" aria-hidden="true">
-                <rect x="40" y="12" width="40" height="72" rx="6"/>
-                <path d="M48 44 v6 M53 38 v18 M58 32 v30 M63 38 v18 M68 42 v10 M72 46 v4"/>
-                <circle cx="52" cy="70" r="2" data-fill/>
-                <circle cx="60" cy="70" r="2" data-fill/>
-                <circle cx="68" cy="70" r="2" data-fill/>
-              </svg>
-              <span class="sketch-method__label"><b>Step-by-Step</b>voice-guided for pre-readers</span>
-            </div>
-          </div>
-
-          <div class="cs-decisions">
-            <div class="cs-decision">
-              <div class="cs-decision__what">Story Mode with badges</div>
-              <div class="cs-decision__why"><span class="lab">Why</span>Narrative and visible progress turn an environmental lesson into something a child wants to continue.</div>
-            </div>
-            <div class="cs-decision">
-              <div class="cs-decision__what">Voice-assisted step-by-step</div>
-              <div class="cs-decision__why"><span class="lab">Why</span>Audio plus images and material lists let pre-readers follow along independently.</div>
-            </div>
-            <div class="cs-decision">
-              <div class="cs-decision__what">Product left out of the journey first</div>
-              <div class="cs-decision__why"><span class="lab">Why</span>Mapping real life before features kept us solving genuine needs, not justifying the app.</div>
-            </div>
-          </div>
-
-          <figure class="img-block img-block--full reveal">
-            <img src="../assets/images/projects/trash-to-treasure/05.png" alt="Wireframes evolving into the hi-fi prototype" />
-            <figcaption class="img-caption">From lo-fi wireframes to a hi-fi prototype — warm, rounded, mascot-led screens for small hands.</figcaption>
-          </figure>
-        </div>
-
-        <!-- Outcome -->
-        <div class="cs-section reveal">
-          <span class="section-label">05 — Outcome</span>
-          <h2 class="project-heading">A lesson that feels like play.</h2>
-          <div class="project-text">
-            <p>We walked the prototype through with a small group of children to check whether the modes were learnable without an adult reading every screen.</p>
-          </div>
-
-          <div class="cs-stats">
-            <div class="cs-stat"><b>4/5</b><span>completed a project unaided</span></div>
-            <div class="cs-stat"><b>3</b><span>play modes</span></div>
-            <div class="cs-stat"><b>5</b><span>journey phases designed</span></div>
-          </div>
-
-          <div class="cs-quote">
-            <blockquote>"Can I make another one? I want to show my mum the flower I grew."</blockquote>
-            <cite>— Child tester, age 7</cite>
-          </div>
-
-          <div class="cs-takeaways">
-            <div>
-              <h4>What I learned</h4>
-              <ul>
-                <li>Designing for kids means designing for the parent standing behind them.</li>
-                <li>Keeping the product out of early research kept the team honest.</li>
-                <li>Voice and image carry more than text when your user can't read yet.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>If I continued</h4>
-              <ul>
-                <li>Test the Step-by-Step Guide with a wider age range.</li>
-                <li>Add a parent dashboard for shared progress.</li>
-                <li>Prototype the physical collecting kit alongside the app.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cs-contribution">
-            <h4>My contribution</h4>
-            <p>In a team of four, I led the research synthesis and information architecture — empathy maps, journey map, and user flow — and designed the Story Mode and Step-by-Step Guide screens in the hi-fi prototype.</p>
-          </div>
-        </div>
-
-        <a href="lively.html" class="next-project reveal" data-cursor="view">
-          <div>
-            <div class="next-project__label">Next · 04</div>
-            <h2 class="next-project__title">Lively</h2>
-          </div>
-          <div class="next-project__arrow">→</div>
-        </a>
-
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="wrap">© 2026 Shao-Yu Lin · <a href="../index.html">Back to work</a></div>
-    </footer>
-  </main>
-
-  <script src="../assets/js/main.js"></script>
+<script src="../assets/js/photo-camera.js"></script>
+<script src="../assets/js/trash-to-treasure.js"></script>
+<script src="../assets/js/case.js"></script>
 </body>
 </html>

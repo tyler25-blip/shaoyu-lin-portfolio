@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Product design, Shao-Yu Lin</title>
+<meta name="description" content="Two objects that began as oyster shells: a wave breaker grown from an equation, and a running track you repair layer by layer.">
+<meta property="og:title" content="Product design, Shao-Yu Lin">
+<meta property="og:description" content="Two objects that began as oyster shells.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tyler25-blip.github.io/shaoyu-lin-portfolio/product.html">
+<meta property="og:image" content="https://tyler25-blip.github.io/shaoyu-lin-portfolio/assets/images/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/home/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Frutiger-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/product.css">
+</head>
+<body>
+<a class="skip" href="#ecotrapod">Skip to the work</a>
+<header class="nav">
+  <a class="me" href="index.html">Shao-Yu Lin</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="product.html" aria-current="page">Product design</a><a href="index.html#about">About</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Two objects that began as oyster shells.</h1>
+</section>
+
+<!-- Ecotrapod -->
+<article id="ecotrapod" aria-labelledby="et">
+  <div class="panel sea">
+    <img src="assets/images/product/sea.webp" width="1754" height="1052" alt="Rendering of Ecotrapod: a pale cylinder of flowing ridges and holes standing in dark, calm water, with algae in its hollows">
+    <div class="copy"><h2 id="et">Ecotrapod</h2><p>A wave breaker with room for the sea to move in.</p></div>
+  </div>
+  <p class="by">By Shao-Yu Lin and Jacqueline, 2024. The scene above is a rendering. The printed pieces below are real.</p>
+
+  <section class="say">
+    <h3>Concrete stops the waves. Little can live on it.</h3>
+    <p>Most wave breakers are cast concrete. They soak up heat and give marine life very little to hold on to. And the cement inside them is a problem of its own: making it causes about 8% of the world’s CO₂.<a class="ref" href="#r1" aria-label="Source 1">1</a></p>
+  </section>
+
+  <section class="say">
+    <h3>So we began with what oyster farms throw away.</h3>
+    <p>Empty shells, ground down and mixed into <span style="white-space:nowrap">C-Slurry</span>, a paste made from mineral waste that does the work of cement.</p>
+  </section>
+  <div class="row shots">
+    <img class="seven" src="assets/images/product/shells.webp" width="1600" height="1200" loading="lazy" alt="A heap of empty oyster shells">
+    <img class="five" src="assets/images/product/rough.webp" width="1425" height="1900" loading="lazy" alt="Close view of a rough, sandy test piece with rounded holes">
+  </div>
+
+  <section class="say">
+    <h3>Seven recipes. The rough ones won.</h3>
+    <p>We tried the texture first, using shell powder and ordinary cement. Series A has more cement, so it sets harder, but its surface is too smooth for anything to cling to. Series B has more shell. It comes out coarse, which is what algae and shellfish need. We went on with B.</p>
+  </section>
+  <div class="tests">
+    <table>
+      <caption>Parts of each ingredient</caption>
+      <thead><tr><td></td>
+        <th scope="col"><img src="assets/images/product/a1.webp" width="268" height="268" loading="lazy" alt="">A1</th><th scope="col"><img src="assets/images/product/a2.webp" width="268" height="268" loading="lazy" alt="">A2</th><th scope="col"><img src="assets/images/product/a3.webp" width="268" height="268" loading="lazy" alt="">A3</th><th scope="col"><img src="assets/images/product/a4.webp" width="268" height="268" loading="lazy" alt="">A4</th>
+        <th scope="col" class="b"><img src="assets/images/product/b1.webp" width="268" height="268" loading="lazy" alt="">B1</th><th scope="col" class="b"><img src="assets/images/product/b2.webp" width="268" height="268" loading="lazy" alt="">B2</th><th scope="col" class="b"><img src="assets/images/product/b3.webp" width="268" height="268" loading="lazy" alt="">B3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Coarse shell</th><td>1</td><td>0.5</td><td>2</td><td>0</td><td class="b">3</td><td class="b">1</td><td class="b">2</td></tr>
+        <tr><th scope="row">Fine shell</th><td>1</td><td>1.5</td><td>0</td><td>2</td><td class="b">1</td><td class="b">3</td><td class="b">2</td></tr>
+        <tr><th scope="row">Cement</th><td>2</td><td>2</td><td>2</td><td>2</td><td class="b">2</td><td class="b">2</td><td class="b">2</td></tr>
+        <tr><th scope="row">Water</th><td>1.1</td><td>1.1</td><td>1.1</td><td>1.1</td><td class="b">1.6</td><td class="b">1.6</td><td class="b">1.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="print" id="print" aria-label="The shape comes from one equation">
+    <div class="hold">
+      <div class="words">
+        <h3>The shape comes from one equation.</h3>
+        <p class="eq">sin x cos y + sin y cos z + sin z cos x = 0</p>
+        <p>It’s called a gyroid: one continuous surface, full of openings, strong for how little material it takes. Scroll to print it.</p>
+        <p class="small">Drawn live in your browser from the equation. This is the starting point. The real block was refined by eye from here.</p>
+      </div>
+      <canvas id="gyroid" role="img" aria-label="A hexagonal block building up layer by layer from the gyroid equation"></canvas>
+    </div>
+  </section>
+
+  <ol class="steps four-up">
+    <li><div><img src="assets/images/product/g1.webp" width="389" height="400" loading="lazy" alt="Pencil sketch of a block of wavy ridges"></div><b>Sketch</b>Wavy ridges, open in between.</li>
+    <li><div><img src="assets/images/product/g2.webp" width="504" height="300" loading="lazy" alt="Computer model of a gyroid block"></div><b>Generate</b>The equation, run in Grasshopper.</li>
+    <li><div class="full"><img src="assets/images/product/g3.webp" width="433" height="432" loading="lazy" alt="Small model of the gyroid on a wooden table"></div><b>Hold it</b>The first small model.</li>
+    <li><div><img src="assets/images/product/g4.webp" width="409" height="463" loading="lazy" alt="Dark mesh of the hexagonal block with rounded ridges"></div><b>Refine</b>Thicker, rounder, cut into a hexagon.</li>
+  </ol>
+
+  <section class="say">
+    <h3>The printer leaves grooves. We kept them.</h3>
+    <p>3D printing lays the mix down line by line, and every line leaves a groove. Algae and shellfish can settle in there, where it’s harder for grazers to reach them. A mould would have to add that texture. Printing gives it for free.</p>
+  </section>
+  <img class="big" src="assets/images/product/printing.webp" width="1296" height="860" loading="lazy" alt="The printer nozzle above stacked, rope-like layers of grey mix">
+  <div class="row shots trio">
+    <figure class="four"><img src="assets/images/product/mix.webp" width="309" height="403" loading="lazy" alt="Grey mix being stirred in a steel bowl"><figcaption>Mix</figcaption></figure>
+    <figure class="four"><img src="assets/images/product/load.webp" width="388" height="309" loading="lazy" alt="A gloved hand scooping the mix into the printer"><figcaption>Load</figcaption></figure>
+    <figure class="four"><img src="assets/images/product/nozzle.webp" width="801" height="530" loading="lazy" alt="The nozzle printing curved walls on a steel plate"><figcaption>Print</figcaption></figure>
+  </div>
+  <img class="big" src="assets/images/product/ridges.webp" width="2400" height="1600" loading="lazy" alt="Close view of the finished surface: white ridges flowing around dark holes, every printed line visible">
+
+  <section class="say">
+    <h3>Six sides, so blocks can sit edge to edge.</h3>
+    <p>They join like pieces of a puzzle. When one wears out, the idea is to crush it and print it again.</p>
+  </section>
+  <img class="big" src="assets/images/product/tiles.webp" width="1895" height="877" loading="lazy" alt="Four hexagonal plates side by side, each printed with a different pattern of ridges">
+  <div class="row shots">
+    <img class="six" src="assets/images/product/block.webp" width="1234" height="963" loading="lazy" alt="The printed hexagonal block seen from above, casting a soft shadow">
+    <img class="six" src="assets/images/product/side.webp" width="2400" height="1600" loading="lazy" alt="Printed ridges seen from the side, stacked in fine horizontal lines">
+  </div>
+
+  <section class="say">
+    <h3>Put a lid on it, and people can stand there too.</h3>
+    <p>Breakwaters tend to keep people away from the sea. With a flat top, the same blocks turn into a deck by the water. Both scenes are renderings.</p>
+  </section>
+  <div class="row shots tall">
+    <img class="six" src="assets/images/product/shore.webp" width="1344" height="1900" loading="lazy" alt="Rendering of Ecotrapod blocks stepping out into a grey sea, waves washing between them">
+    <img class="six" src="assets/images/product/deck.webp" width="1343" height="1900" loading="lazy" alt="Rendering of hexagonal wooden lids turning the blocks into a deck on the shore">
+  </div>
+</article>
+
+<!-- Ecoshell Track -->
+<article id="ecoshell-track" aria-labelledby="es">
+  <div class="panel track">
+    <div class="copy"><h2 id="es">Ecoshell Track</h2><p>A running track you repair layer by layer.</p></div>
+    <img src="assets/images/product/track.webp" width="1235" height="600" loading="lazy" alt="Rendering of the track: a pale blue textured surface lifted over a grey springy lattice">
+  </div>
+  <p class="by">Concept, 2024. Shown in renderings and drawings.</p>
+
+  <section class="say">
+    <h3>An earthquake lifts one patch. You replace one patch.</h3>
+    <p>The ground moves, and the track above it bulges and cracks. Ecoshell Track comes apart in two layers, so a repair stays as small as the damage.</p>
+  </section>
+  <div class="layers" id="layers">
+    <div class="stack" aria-hidden="true"><i class="base"></i><i class="cushion"></i><i class="wear"></i></div>
+    <dl>
+      <div><dt>Wear layer</dt><dd>Made with oyster shell. This is the part shoes touch.</dd></div>
+      <div><dt>Cushioning layer</dt><dd>An open lattice that gives under each step and bends with the ground.</dd></div>
+    </dl>
+  </div>
+
+  <section class="say">
+    <h3>The spring is in the structure.</h3>
+    <p>The cushion is one small cell, repeated. It’s based on a bendable Kagome lattice. In the study behind it, half-round struts made that lattice stiffer in bending than flat ones. The cell here uses half-round struts too.<a class="ref" href="#r2" aria-label="Source 2">2</a></p>
+  </section>
+  <div class="cells">
+    <figure><img src="assets/images/product/cell.webp" width="265" height="235" loading="lazy" alt="Eight half-round struts meeting at one point"><figcaption>Struts</figcaption></figure>
+    <figure><img src="assets/images/product/cellplate.webp" width="265" height="215" loading="lazy" alt="The struts held between two square frames"><figcaption>One cell</figcaption></figure>
+    <figure><img src="assets/images/product/arch.webp" width="220" height="65" loading="lazy" alt="A row of cells bent into a shallow arch"><figcaption>A row, bent</figcaption></figure>
+  </div>
+
+  <div class="panel sun">
+    <div class="copy"><h3><span>10 °C</span> cooler, in someone else’s road test.</h3>
+      <p>Researchers in Japan filled porous asphalt with oyster-shell mortar. At its summer peak, the surface stayed at least 10 °C cooler than ordinary dense asphalt.<a class="ref" href="#r3" aria-label="Source 3">3</a> The wear layer builds on that finding. This track itself hasn’t been measured.</p></div>
+    <img src="assets/images/product/sun.webp" width="800" height="505" loading="lazy" alt="Arrows showing sunlight bouncing off the pale wear layer">
+  </div>
+
+  <section class="say">
+    <h3>Seven steps and one tool.</h3>
+    <p>The blade lifts the old surface and scrapes down 15 mm. The notch at the other end cuts the new piece to size.</p>
+  </section>
+  <div class="fix">
+    <img class="tool" src="assets/images/product/tool.webp" width="590" height="640" loading="lazy" alt="The repair tool: a bent steel handle with a wide blade at one end and a cutting notch at the other">
+    <ol class="steps">
+      <li><div><img src="assets/images/product/s1.webp" width="230" height="150" loading="lazy" alt=""></div><b>Find</b>Look for the part that lifted.</li>
+      <li><div><img src="assets/images/product/s2.webp" width="412" height="122" loading="lazy" alt=""></div><b>Measure</b>Mark a patch in multiples of <span style="white-space:nowrap">10 mm</span>.</li>
+      <li><div><img src="assets/images/product/s3.webp" width="380" height="150" loading="lazy" alt=""></div><b>Open</b>Cut and lift the wear layer.</li>
+      <li><div><img src="assets/images/product/s4.webp" width="365" height="215" loading="lazy" alt=""></div><b>Clean</b>Scrape down 15 mm.</li>
+      <li><div><img src="assets/images/product/s5.webp" width="375" height="200" loading="lazy" alt=""></div><b>Cut</b>Trim the new cushion to fit.</li>
+      <li><div><img src="assets/images/product/s6.webp" width="360" height="223" loading="lazy" alt=""></div><b>Glue</b>Cushion first, then the wear layer.</li>
+      <li class="last"><div><img src="assets/images/product/s7.webp" width="780" height="245" loading="lazy" alt=""></div><b>Run</b>Check that it’s smooth and firm.</li>
+    </ol>
+  </div>
+</article>
+
+<section class="refs" aria-label="Sources">
+  <h2>Sources</h2>
+  <ol>
+    <li id="r1">Lehne, J. and Preston, F. (2018). <a href="https://www.chathamhouse.org/2018/06/making-concrete-change-innovation-low-carbon-cement-and-concrete">Making Concrete Change: Innovation in Low-carbon Cement and Concrete</a>. Chatham House.</li>
+    <li id="r2">Hwang, J.-S. et al. (2016). <a href="https://doi.org/10.1016/j.compstruct.2016.01.079">Development of a bendable pyramidal kagome structure and its structural characteristics</a>. Composite Structures, 142, 87–95.</li>
+    <li id="r3">Ishiguro, S. and Yamanaka, M. (2010). <a href="https://www.data.jci-net.or.jp/data_pdf/32/032-01-1220.pdf" lang="ja">カキ殻粉入りモルタルを活用した遮熱性舗装の研究</a>. Japan Concrete Institute.</li>
+  </ol>
+</section>
+</main>
+
+<footer class="hello" id="contact">
+  <h2>Say hello.</h2>
+  <p><a href="mailto:shaoyu.tyler@gmail.com">shaoyu.tyler@gmail.com</a><a href="https://www.linkedin.com/in/shao-yu-lin-tyler25">LinkedIn</a></p>
+</footer>
+<script src="assets/js/product.js"></script>
+</body>
+</html>
